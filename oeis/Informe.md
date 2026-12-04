@@ -1,0 +1,63 @@
+# Investigación de conjeturas de OEIS
+
+Las notas reúnen resultados verificados con Lean y cálculos independientes. Incluyen antecedentes y el alcance de cada demostración. [Índice de la colección](README.md)
+
+## Resultados principales
+
+### A081863 · El criterio de primalidad también detecta los números de Carmichael
+
+Benoit Cloitre conjeturó que `2n+1` divide a `a(n)` exactamente cuando `2n+1` es primo. El primer contraejemplo es **n = 280**. Aquí `2n+1 = 561 = 3 × 11 × 17` y `a(280) = 481213504136640 = 561 × 857778082240`. Como `d^561 ≡ d (mod 561)` para todo entero d, se puede sumar la congruencia sobre los divisores de cada entrada impar. Así, 561 divide todas las diferencias de la fila y también su máximo común divisor. Para obtener el valor exacto basta acotar el máximo común divisor por arriba con las diferencias correspondientes a 3 y a 5. [Entrada](https://oeis.org/A081863) · [Argumento y cálculo reproducible](contraejemplos/binomiales/A081863.md) · [Certificado Lean](contraejemplos/binomiales/A081863.lean)
+
+La nota demuestra también la recíproca general mediante inducción sobre los divisores impares. Los valores compuestos de `2n+1` que satisfacen el criterio son precisamente los números de Carmichael. Lean verifica el contraejemplo y el valor exacto de la fila. Que 561 sea el primer número de Carmichael es clásico. [A002997](https://oeis.org/A002997)
+
+### A090287 · Un cero que contradice la Conjetura 2 de Wu
+
+**n = 3638760318991** tiene 13 cifras y deja residuo 1 módulo 3. Para cualquier cifra del 1 al 9, colocar el mismo número positivo de copias a ambos lados de n produce un compuesto. La comprobación usa `M = 10 × (10^24−1)/9`. Al añadir 24 copias a cada lado se conserva el residuo módulo M. En los 216 casos iniciales, los máximos comunes divisores con M van de 2 a 7950503, y todos son divisores propios. La nota extiende el argumento a toda la familia `n × 10^(24t)` para t ≥ 0. El certificado Lean cubre el índice indicado y todas las longitudes. [Entrada](https://oeis.org/A090287) · [Conjetura 2, p. 5](https://arxiv.org/pdf/1503.08883v2#page=5) · [Prueba y verificación en Python](contraejemplos/decimal/A090287_WuConjecture2.md) · [Certificado Lean](contraejemplos/decimal/A090287_WuConjecture2.lean)
+
+Wu ya había refutado la conjetura original de la entrada con 231 y 420. Ambos índices son divisibles por 3 y satisfacen su conjetura posterior. La búsqueda de antecedentes se hizo sobre esa segunda afirmación. Sigue abierta la pregunta de cuál es su menor contraejemplo. [Artículo de Wu](https://arxiv.org/abs/1503.08883) · [Historial de la entrada](https://oeis.org/history?seq=A090287)
+
+### A365658 · Clasificación completa de las filas estrictamente positivas
+
+Para todo n positivo, **todas las columnas de la fila n son positivas si y solo si n es 1, es 2 o es múltiplo de 4**. La columna 4 obliga a que 4 divida a n cuando n ≥ 4. La otra dirección se prueba construyendo particiones con cada número requerido de sumas positivas distintas que pueden obtenerse eligiendo partes de la partición. La fila 84 contradice el criterio conjeturado por Gus Wiseman porque tiene ocho divisores unitarios y 8 no divide a 84. Lo mismo ocurre en todo `n = 12p` con p primo mayor que 3. Lean demuestra la clasificación completa y verifica la fila 84. Ya existía una refutación pública con la fila 60. [Entrada](https://oeis.org/A365658) · [Criterio propuesto, A048166](https://oeis.org/A048166) · [Prueba Lean](contraejemplos/particiones/A365658_positive_rows.lean) · [Antecedente de la fila 60](https://github.com/lefttosolve2/open-math-agents/pull/38281)
+
+## Otros resultados con certificado
+
+**A270594(ii).** Dos de los polinomios impresos en la conjetura de Zhi-Wei Sun omiten el número 6. Sean `p(y)=y(3y+1)/2`, `T(y)=y(y+1)/2` y `q(z)=z(3z+2)`. El primero, `p(y)²+2p(y)+q(z)`, omite toda la clase 2 módulo 4. Para el segundo, `2p(y)²+T(y)+q(z)`, un valor de 6 o menor obliga a que y sea 0 o −1 y a que z sea −1, 0 o 1. Ninguna combinación produce 4 ni 6. Lean 4.36.0 certificó ambas obstrucciones. Las dos expresiones repiten y y dejan x sin usar desde al menos 2023. Si el primer cuadrado debía ser `p(x)²`, ambas fórmulas corregidas sí representan 6. Su universalidad sigue abierta en este trabajo. [Entrada](https://oeis.org/A270594) · [Prueba y revisión de antecedentes](contraejemplos/representaciones/A270594/README.md) · [Certificado Lean](contraejemplos/representaciones/A270594/A270594_PartII.lean)
+
+**A381927 tiene dos términos consecutivos iguales.** Felix Huber define `a(n)` como el menor entero positivo k con al menos n divisores d que satisfacen `σ(d) = τ(k)`, donde σ suma los divisores positivos y τ los cuenta. Se obtuvo **a(15) = a(16) = 19804679294400**, lo que refuta la segunda conjetura de la entrada. Ese entero tiene 8064 divisores y exactamente 16 de ellos cumplen la igualdad. Dos búsquedas exhaustivas independientes, una mediante mínimos comunes múltiplos y otra mediante exponentes primos, excluyen todos los enteros positivos menores para el umbral de 15. Lean 4.36.0 certifica los 16 ejemplos y deduce ambos mínimos bajo esa exclusión. La formalización en Lean de la búsqueda exhaustiva queda pendiente. La prueba pública anterior trata la conjetura de infinitud. [Entrada](https://oeis.org/A381927) · [Prueba y reproducción](contraejemplos/divisores/A381927/README.md) · [Certificado Lean](contraejemplos/divisores/A381927/A381927_Witness.lean) · [Verificador por mcm](contraejemplos/divisores/A381927/verify_lcm.py) · [Verificador por exponentes](contraejemplos/divisores/A381927/verify_valuations.py) · [Antecedente sobre infinitud](https://github.com/lefttosolve2/open-math-agents/pull/111594/files)
+
+| Entrada | Resultado y alcance | Evidencia |
+| --- | --- | --- |
+| A373183 | La conjetura **5** da 4 en un lado y 2 en el otro para `(n,k,m,q)=(0,2,1,0)`, incluso con la restricción `q<2^m`. Con los cuatro parámetros positivos, `(1,2,1,2)` da 22 y 38. Lean verifica ambos casos. La nota demuestra en prosa que `(0,2,m,0)` falla para cada m ≥ 1. La corrección previa de Lecras corresponde a la conjetura 2. | [Entrada](https://oeis.org/A373183) · [Nota](contraejemplos/binario/A373183.md) · [Lean](contraejemplos/binario/A373183.lean) · [Lecras](https://oeis.org/A373183/a373183.pdf) |
+| A077653 | La órbita iniciada en `(2,4,4)` es par y no acotada. Sus máximos acumulados son pares. Para cualquier desplazamiento entero w, `⌊√(n+w)⌋` toma valores impares arbitrariamente grandes. Así falla la conjetura sobre ternas iniciales arbitrarias. La sucesión tabulada parte de `(1,2,2)`. | [Entrada](https://oeis.org/A077653) · [Lean](contraejemplos/recurrencias/A077653_ShiftedSquareRoot.lean) |
+| A293190(ii) | Para los 25 enteros entre `8158³ = 542939080312` y `736844² = 542939080336`, inclusive, cada `2z+3` tiene un divisor propio. Esto refuta la variante lineal. La alternativa `20z²+3` sí da un primo en `z=542939080313`, por lo que este intervalo satisface la lectura disyuntiva. El par de potencias ya aparecía en Hemer. | [Entrada](https://oeis.org/A293190) · [Lean y certificado de primalidad en Python](contraejemplos/primos/A293190_LinearPrimeInterval.lean) · [Hemer](https://doi.org/10.1007/BF02589282) |
+| A100056 | Para n = 5, la variación de la permutación áurea es 10 y la de `(2,5,1,4,3)` es 11. Lean comprueba ese caso. El testigo en n = 5 ya era público. La investigación recogió además un argumento de fallo para cada n ≥ 5, cuyo alcance excede el teorema del archivo Lean. | [Entrada](https://oeis.org/A100056) · [Lean](contraejemplos/permutaciones/A100056.lean) · [Contraejemplo previo](https://github.com/lefttosolve2/open-math-agents/pull/26494) · [Máximo de la variación](https://doi.org/10.4230/LIPIcs.CPM.2021.11) |
+
+## A277223 y los certificados anteriores
+
+**A277223.** Para cada n se busca el mayor k con suma decimal de dígitos de `n·k` igual a k. Se certificaron dos máximos que contradicen la conjetura de Robert Israel.
+
+| n | Máximo k | Cota demostrada para toda solución |
+| --- | ---: | ---: |
+| `(10^152 + 5·10^149 + 1)/7` | 7 | k ≤ 1395 |
+| `(3·10^80 + 8)/11` | 11 | k ≤ 747 |
+
+Hay una familia infinita con máximo 11 cuyos índices acaban en 9. Para `t ≥ 3`, se toma `T=100^t`, `M=(11T−38)/9` y `N=(2·100^M+9)/11`. Otra familia, `(8·10^(9t+1)+1)/9` para t ≥ 0, tiene exactamente una solución positiva, k = 9. El trabajo público previo ya da el espectro completo por debajo de 12, **{0, 7, 9, 11}**, y familias infinitas para 7 y 11. En particular, la búsqueda de máximos 8 o 10 queda resuelta por ese antecedente. El archivo local prueba las dos cotas, los máximos y las familias aquí descritas. [Entrada](https://oeis.org/A277223) · [Prueba Lean local](A277223.lean) · [Trabajo previo y espectro completo](https://github.com/lightninnng/A277223)
+
+| Entradas | Resultado | Evidencia |
+| --- | --- | --- |
+| A110734 y A110735 | Ambas sucesiones de inserción de dígitos valen cero en `100^k+1` para todo k ≥ 1. El primer cero de A110735 está en 101. | [A110734](https://oeis.org/A110734) · [A110735](https://oeis.org/A110735) · [Lean](DigitInsertion.lean) |
+| A110408 y A110409 | Para `n=2·100^(m+1)+9`, tanto n como su escritura invertida son divisibles por 11. Esto hace compuesta cada concatenación propuesta. Los primeros índices de la familia son 209 y 20009. Ya se conocían 143 y 209. | [A110408](https://oeis.org/A110408) · [A110409](https://oeis.org/A110409) · [Lean](A110408.lean) · [Antecedente](https://github.com/lefttosolve2/open-math-agents/pull/15666) |
+| A155005 | Para `t≥2`, exactamente `4t+7` divisores distintos de `1125·10^t` aparecen como subcadenas decimales. Para t = 3 hay 19, cuando la fórmula de Wilson exigiría 20. Ese caso puntual ya era público. | [Entrada](https://oeis.org/A155005) · [Lean](A155005.lean) · [Antecedente](https://github.com/lefttosolve2/open-math-agents/pull/62155) |
+| A279821 | `1316632279 = 31 × 42472009` satisface `T_m ≡ 1 (mod m)`, donde T es el coeficiente trinomial central. Es compuesto, tiene dos factores primos distintos y queda fuera de la lista de once valores propuesta. | [Entrada](https://oeis.org/A279821) · [Lean](A279821.lean) |
+| A110073 | La comprobación exhaustiva hasta `10^9` encontró 62679 términos y todos cumplen la caracterización propuesta. Para los índices de la forma `10q`, con q primo mayor que 5, se demostró una equivalencia exacta. La necesidad para todos los enteros sigue abierta. | [Entrada](https://oeis.org/A110073) · [Informe, métodos y límites](A110073/report.md) · [Lean](A110073.lean) |
+
+## Resultados recuperados y verificaciones adicionales
+
+| Entrada | Resultado y alcance | Evidencia |
+| --- | --- | --- |
+| A387160 | El número `15037792411941` cumple los criterios de A387160 y A228058. Para A386430, el mismo número contradice la conjetura con la condición sobre primos impares que implementan la fórmula y el código de la entrada. La interpretación literal del título incluye el primo 2. | [A387160](https://oeis.org/A387160) · [A228058](https://oeis.org/A228058) · [A386430](https://oeis.org/A386430) · [Lean](contraejemplos/divisores/A387160.lean) |
+| A262945 | Los índices `254702` y `283457` tienen un único par cada uno, fuera de los 55 índices conjeturados. | [Entrada](https://oeis.org/A262945) · [Lean](contraejemplos/representaciones/A262945_unique_pairs.lean) · [Python](contraejemplos/representaciones/verify_hits.py) |
+| A270594(i) | Los índices `66738, 67518, 77143, 131218, 183543` tienen una única representación cada uno. Ya existe una refutación pública de la parte (i) con 66738. | [Entrada](https://oeis.org/A270594) · [Lean](contraejemplos/representaciones/A270594_unique_representations.lean) · [Verificación independiente](contraejemplos/representaciones/verify_hits.py) · [Prueba previa](https://github.com/lefttosolve2/open-math-agents/pull/44055/files) |
+| A371822 | Al eliminar tres etiquetas nuevas, cualquier continuación de la fila publicada 14 debe dejar una rotación de esa fila. El verificador C++ comprueba las 57120 posibilidades de esta clase. De ellas, 6044 contienen las dos pautas monótonas de longitud 6. Ninguna contiene las 720 pautas de esa longitud. La fila 17 obtenida por la regla voraz contiene 710. Lean certifica una pauta ausente en la fila calculada y en su reverso. | [Entrada](https://oeis.org/A371822) · [Lean](contraejemplos/permutaciones/A371822.lean) · [C++](contraejemplos/permutaciones/verify_A371822.cpp) |
+| A073642 | Bajo la convención de logaritmo natural, `a(11)=4 > 11/(2 ln 11)`. La nota también deduce la constante que impone la subsucesión de sumas parciales en potencias de dos. | [Entrada](https://oeis.org/A073642) · [Nota](contraejemplos/binario/A073642.md) · [Lean](contraejemplos/binario/A073642.lean) |

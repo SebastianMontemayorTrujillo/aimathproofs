@@ -1,0 +1,9 @@
+.lake/
+__pycache__/
+*.olean
+*.ilean
+*.aux
+*.fls
+*.fdb_latexmk
+*.out
+*.toc

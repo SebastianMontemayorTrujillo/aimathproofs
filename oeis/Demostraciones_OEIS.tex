@@ -1,0 +1,189 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,geometry,xcolor,fancyhdr}
+\geometry{top=22mm,bottom=22mm,left=24mm,right=24mm,headheight=14pt}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Demostraciones y verificaciones para sucesiones de la OEIS},pdflang={es}}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Demostraciones y verificaciones}\rhead{\small OEIS}
+\cfoot{\thepage}\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{.48em}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\raggedbottom
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{#1}}
+\newcommand{\thm}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\mcd}{\operatorname{mcd}}
+\newcommand{\sect}[1]{\subsection*{#1}}
+\begin{document}
+{\LARGE\bfseries Demostraciones y verificaciones\\[2pt] para sucesiones de la OEIS\par}
+{\small Diciembre de 2026\par}
+
+Esta colección acompaña veinte archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
+
+\sect{A277223. Máximos de la suma de cifras}
+Sea \(s\) la suma de cifras decimales. Se busca el mayor \(k\ge0\) tal que \(s(nk)=k\), para un entero positivo \(n\). Al sumar enteros, cada acarreo reduce en nueve la suma de cifras. Por consiguiente, \(s(x+y)\le s(x)+s(y)\). Si \(s(np)=p\), la función \(f(k)=s(nk)-k\) es no creciente en cada clase residual de paso \(p\). Además, \(s(nk)=k\) exige \(9\mid(n-1)k\).
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\(n\)&máximo \(p\)&\(d\)&cota para todo \(k\)\\
+\midrule
+\((10^{152}+5\cdot10^{149}+1)/7\)&7&155&1395\\
+\((3\cdot10^{80}+8)/11\)&11&83&747\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+En ambos casos \(9(d+1)n<10^d\). Esta desigualdad persiste si se reemplaza \(d\) por \(e\ge d\), pues el miembro derecho se multiplica por diez en cada paso. Si \(k>9d\), para \(e=\lfloor(k-1)/9\rfloor\) se tiene \(nk\le9(e+1)n<10^e\). Luego \(s(nk)\le9e<k\). Esto reduce la maximalidad a una comprobación finita.
+
+Los productos \(np\) de la tabla tienen suma de cifras \(p\). Para reproducir el certificado reducido basta evaluar \(f(2p)<0\) y, para cada \(r=1,\ldots,p-1\), verificar \(f(r+pj)>0>f(r+p(j+1))\). Los valores de \(j\), en orden de \(r\), son
+\[
+ (99,99,99,98,98,98),\qquad (33,33,33,32,32,32,32,32,32,32).
+\]
+La monotonía por clases propaga los signos y excluye las soluciones mayores.
+
+\textbf{Familias.} Para \(q\ge3\), sean \(T=100^q\), \(M=(11T-38)/9\) y \(N=(2\cdot100^M+9)/11\). Entonces \(N\) termina en 9 y su máximo es 11. En efecto, \(s(11N)=11\), \(s(22N)=13\). Para \(1\le r\le10\), el certificado agrupa las cifras en pares en base 100 y obtiene
+\[
+ s(N(11T-r))\ge 9M+18q-9>11T-r,\qquad
+ s(N(11T+r))\le 9M+11+r<11T+r .
+\]
+Para comprobar las cotas, sean \(P=100^M\), \(R=(P-1)/99\), \(u=\lfloor2r/11\rfloor\), \(B=18r-99u\) y \(C=99-B\). Tanto \(B\) como \(C\) tienen suma de cifras 9. La identidad \(Nr=uP+BR+r-u\) da \(s(Nr)\le9M+r\). Para el otro signo se usa
+\[
+ N(11T-r)+(r-u-1)=(2T-u-1)P+CR+9T .
+\]
+Los \(M\) bloques bajos son \(C\), salvo el de posición \(q\), igual a \(C+9\), de suma al menos 9. La parte alta tiene suma \(1+18q-u\). Restar \(r-u-1\) reduce la cota inferior en a lo sumo 9 por subaditividad. Cada clase no nula contiene así dos argumentos adyacentes con signos opuestos, \(11T-r\) y \(11T+11-r\). Por otra parte, \(n=(8\cdot10^{9t+1}+1)/9\), \(t\ge0\), es múltiplo de 9 y satisface \(s(9n)=s(18n)=9\). La congruencia y la monotonía dan exactamente \(k=0,9\).
+
+Lean prueba las cotas, las dos filas y las familias. El espectro completo bajo 12, \(\{0,7,9,11\}\), y otras familias para 7 y 11 ya se habían documentado. \oeis{A277223} · \href{https://github.com/lightninnng/A277223}{Trabajo previo sobre el espectro}.
+
+\clearpage
+\section*{Construcciones decimales}
+\sect{A090287. Un cero fuera de las clases propuestas por Wu}
+Sea \(n=3\,638\,760\,318\,991\). Tiene 13 cifras y es \(1\bmod 3\). Para \(1\le d\le9\), \(m\ge1\) y \(R_m=(10^m-1)/9\), al colocar \(m\) copias de \(d\) a cada lado de \(n\) se obtiene
+\[
+ F(d,m)=dR_m(10^{13+m}+1)+n\,10^m .
+\]
+Tómese \(D=10R_{24}\). Como \(R_{m+24}-R_m=10^m R_{24}\) y \(10^{m+24}-10^m=9\cdot10^m R_{24}\), resulta \(F(d,m+24)\equiv F(d,m)\pmod D\). Para las nueve cifras y \(1\le m\le24\), el menor y mayor de los 216 valores \(\mcd(F(d,m),D)\) son 2 y \(7\,950\,503\). Cada uno divide todos los números de su clase y es menor que \(n\). Todos los números así formados son compuestos. Esto demuestra \(a(n)=0\) y contradice la Conjetura 2 de Wu.
+
+El certificado formaliza el testigo para toda longitud. La misma prueba da en prosa \(a(n10^{24t})=0\) para \(t\ge0\), porque al cambiar el centro la diferencia es
+\[
+ (10^{24t}-1)\,10^m(dR_m10^{13}+n),
+\]
+un múltiplo de \(D\). Cada nuevo centro sigue teniendo longitud impar y residuo 1 módulo 3. Los ejemplos 231 y 420 de Wu refutaban la primera conjetura. \oeis{A090287} · \href{https://arxiv.org/pdf/1503.08883v2\#page=5}{Wu, Conjetura 2}.
+
+\sect{A110734 y A110735. Inserción entre cifras}
+En A110734 se intercala una cifra en cada hueco de la escritura de \(n\). A110735 añade también una cifra en cada extremo. Se pide el menor múltiplo de \(n\) obtenido de esa forma, o cero si no existe. \textbf{Ambas sucesiones se anulan en \(n=100^k+1\) para \(k\ge1\).} Cuando \(k=1\), un candidato exterior \(a1b0c1d\) tiene residuo \(20-a+b-c+d\) módulo 101, comprendido entre 2 y 38. El certificado cubre también los casos menores y demuestra que 101 es el primer cero de A110735.
+
+Para \(k\ge2\), se escribe \(T=100^k\) y el candidato como \(A+TB+T^2C\). Módulo \(T+1\) queda \(A-B+C\). El patrón decimal da \(A=10+L\), \(B=H\), \(C=100f+10+e\), con \(0\le f,e\le9\). Los bloques de \(L,H\) en base 100 son cifras entre 0 y 9, por lo que \(11L,11H<T\). Estas cotas implican \(|A-B+C|<T+1\). Si \(l,h\) son sus bloques bajos, el residuo módulo 100 es \(20+l-h+e\in[11,38]\). Por tanto \(A-B+C\ne0\). La prueba exterior admite ceros en los extremos para cubrir la inserción interior. \oeis{A110734} · \oeis{A110735}.
+
+\sect{A110408 y A110409. Concatenación de bloques invertidos}
+Con \(r\) la inversión decimal de \(n\), los candidatos son concatenaciones de una o más copias de \(r\) seguidas de \(n\). Cada divisor común de \(r,n\) divide todos los candidatos. Para \(n=2\cdot100^{m+1}+9\), \(m\ge0\), el inverso es \(r=9\cdot100^{m+1}+2\). Como \(100\equiv1\pmod{11}\), los candidatos tienen divisor propio 11 y ambas sucesiones dan cero para el dato de entrada. El certificado incluye también la igualdad entre \(\mcd(n,r)\) y el mcd de los dos primeros candidatos bajo las hipótesis de admisibilidad. \oeis{A110408} · \oeis{A110409} · \href{https://github.com/lefttosolve2/open-math-agents/pull/15666}{Antecedente para 143 y 209}.
+
+\sect{A155005. Divisores que aparecen como subcadenas}
+En \(1125\cdot10^t\), cada divisor contado se escribe de forma única como \(u10^j\) retirando los ceros finales. Los sufijos \(u=5,25,125,1125\) contribuyen \(t+1\) veces cada uno. Entre las otras subcadenas, 1 siempre divide, 2 divide para \(t\ge1\) y 12 para \(t\ge2\). Las restantes, 11 y 112, contienen factores primos ajenos a \(1125\cdot10^t\). El total es \(4t+7\) para \(t\ge2\). Al tomar \(t=3\) da 19 donde la conjetura exigía 20. La fórmula general está formalizada. \oeis{A155005} · \href{https://github.com/lefttosolve2/open-math-agents/pull/62155}{Antecedente para \(t=3\)}.
+
+\clearpage
+\section*{Divisores y funciones aritméticas}
+\sect{A081863. Una fila gobernada por el número de Carmichael 561}
+Sea \(\sigma_j(t)=\sum_{d\mid t}d^j\), sobre divisores positivos. El término \(a(n)\) es el mcd de las diferencias \(\sigma_{2n+1}(t)-\sigma_1(t)\) para todo \(t\) impar positivo. Se conjeturó que \(2n+1\mid a(n)\) caracteriza a los primos. Para \(n=280\), \(2n+1=561=3\cdot11\cdot17\). Para cada uno de esos primos \(p\), \(p-1\mid560\). El pequeño teorema de Fermat da \(d^{561}\equiv d\pmod p\) para toda clase, incluida la nula. Por consiguiente 561 divide cada diferencia y su mcd.
+
+Más precisamente, todos los primos \(3,5,11,17,29,41,71,113,281\) tienen \(p-1\mid560\). Si \(d\) es impar, \(d^2\equiv1\pmod 8\) y al cuadrar tres veces \(d^{16}\equiv1\pmod{64}\). Por tanto el producto de esos nueve primos por 64 divide cada diferencia. Por Euclides,
+\[
+ \mcd(3^{561}-3,5^{561}-5)=481213504136640=561\cdot857778082240 .
+\]
+El mcd de estas dos diferencias es dicho producto y acota el de toda la fila. Lean certifica la igualdad. La caracterización general se deduce por inducción sobre \(t\) impar: si \(m=2n+1\) divide cada diferencia, al restar las contribuciones de los divisores propios queda \(t^m\equiv t\pmod m\). Todo residuo módulo \(m\) tiene un representante impar positivo. Los compuestos que satisfacen el criterio son así los números de Carmichael, cuyo primer término es 561. \oeis{A081863} · \oeis{A002997}.
+
+\sect{A381927. Dos umbrales con el mismo mínimo}
+Escríbase \(C(k)=\#\{d:d\mid k,\ \sigma_1(d)=\tau(k)\}\), con \(\tau(k)\) el número de divisores. Se pide el menor \(k>0\) tal que \(C(k)\ge n\). Para
+\[
+ N=19\,804\,679\,294\,400=2^6 3^2 5^2\cdot7\cdot11\cdot13\cdot23\cdot31\cdot41\cdot47,
+\]
+\(\tau(N)=8064\). Los 16 divisores con suma de divisores 8064 son
+\[
+\begin{array}{rrrrrrrr}
+2730&2820&2976&3036&3220&3666&4030&4186\\
+4305&4324&4485&5005&5781&6355&6601&6721 .
+\end{array}
+\]
+Para probar minimalidad, se enumeran los posibles \(t=\tau(k)\) para \(k\le N\). Para exponentes dados, el menor producto se obtiene en primos consecutivos con exponentes decrecientes. Esta reducción deja 874 valores de \(t\), todos \(\le12288\). Para cada \(t\) se criba \(D_t=\{d:\sigma_1(d)=t\}\) usando \(d\le t\). Si \(C(k)\ge15\), el mcm de quince miembros de \(D_t\) divide a \(k\). Al ensayar los múltiplos de los mcm pertinentes hasta \(N\), y exigir \(\tau(k)=t\), sólo queda \(N\). Por tanto \(a(15)=a(16)=N\). Un segundo verificador recorre las valoraciones primas. Las dos búsquedas de exclusión se ejecutan en Python. Lean acredita los 16 divisores y deduce ambos mínimos de la hipótesis de exclusión. \oeis{A381927} · \href{https://github.com/lefttosolve2/open-math-agents/pull/111594/files}{Trabajo anterior sobre la infinitud}.
+
+\sect{A110073. Una subfamilia exacta y una búsqueda acotada}
+La identidad es \(\sigma_1(n)+\varphi(\varphi(n))=2n\). Para \(n=10q\) con \(q>5\) primo, sea \(m=q-1\). La multiplicatividad y \(\varphi(4m)=4\varphi(m)\) para \(m\) par dan \(m-2\varphi(m)=8\). Al escribir \(m=2^a u\) con \(u\) impar resulta \(2^a(u-\varphi(u))=8\). Se tiene \(u>1\), luego \(u-\varphi(u)\) es impar. Así \(a=3\) y \(\varphi(u)=u-1\), lo que equivale a que \(u\) sea primo. La recíproca se obtiene sustituyendo. Lean prueba esta equivalencia. La criba de los primeros \(10^9\) enteros encontró 62679 términos y ninguna excepción a la conjetura general, que sigue abierta en esta colección. \oeis{A110073}.
+
+\clearpage
+\section*{Particiones, permutaciones y recurrencias}
+\sect{A365658. Clasificación de las filas estrictamente positivas}
+La entrada \(T(n,k)\) cuenta las particiones de \(n\) cuyos submulticonjuntos dan exactamente \(k\) sumas positivas distintas. \textbf{Todas las entradas de la fila \(n>0\) son positivas exactamente para \(n=1,2\) y los múltiplos de 4.}
+
+Si hay cuatro sumas positivas, hay a lo sumo cuatro partes, pues las sumas prefijas son estrictamente crecientes. Con a lo sumo dos partes hay a lo sumo tres sumas. Para tres partes \(a\ge b\ge c\), si son distintas se obtienen al menos cinco sumas, por ejemplo \(c,b,a,a+b,a+b+c\). Si \(a=b>c\), sirven \(c,b,b+c,2b,2b+c\). Si \(a>b=c\), las sumas \(c,2c,a,a+c,a+2c\) sólo pueden coincidir si \(a=2c\). Tres partes iguales dan tres sumas. Para cuatro partes \(a\ge b\ge c\ge d\), si \(a>d\) se tienen \(d,a,a+b,a+b+c,a+b+c+d\). Los únicos casos de cuatro sumas son \((2c,c,c)\) y \((c,c,c,c)\). De aquí \(4\mid n\). Los casos \(n=1,2,3\) se comprueban directamente.
+
+Para \(n=4m\), cada \(k\) impar se logra con \(r=(k-1)/2\) unos y la parte \(4m-r>r\), cuyas sumas, incluido cero, forman dos intervalos de \(r+1\) elementos. Para \(k=4\) sirven cuatro partes iguales. Para los demás \(k\) pares úsense \(r\) unos y dos partes \(u,v\) con \(r<u\le v\le u+r+1\). Las sumas, incluido cero, forman tres intervalos desde 0, \(u\) y \(u+v\), y dan \(3r+2+v-u\) sumas positivas. Sea \(s=\lfloor k/6\rfloor\).
+\[
+\begin{array}{c|ccc}
+k\bmod 6&r&u&v\\ \hline
+0&2s-1&2m-s&2m-s+1\\
+2&2s&2m-s&2m-s\\
+4\ (k>4)&2s&2m-s-1&2m-s+1
+\end{array}
+\]
+En cada fila \(r+u+v=4m\), y las desigualdades se siguen de \(k\le4m\). Esto prueba la suficiencia. Lean formaliza ambas direcciones. Para \(n=84\), los ocho divisores unitarios dan \(8\nmid84\), contra el criterio propuesto. Ya se conocía la fila excepcional 60. \oeis{A365658} · \oeis{A048166} · \href{https://github.com/lefttosolve2/open-math-agents/pull/38281}{Certificado anterior para 60}.
+
+\sect{A373183. La quinta identidad}
+Para \((n,k,m,q)=(0,2,1,0)\), la suma de la conjetura tiene dos términos. Los coeficientes iniciales, números de Stirling sin signo de primera especie para \(k=2\), valen ambos 1. Los argumentos de \(b=\mathrm{A329369}\) son 0 y 2. Se tiene \(b(0)=1\), y \(b(2)=3\) cuenta \(213,312,321\), precisamente las permutaciones de tres elementos cuya única excedencia está en la primera posición. El miembro izquierdo es 4. El derecho es \(2!\,V(0,2)=2\), donde \(V=\mathrm{A357990}\). Lean también certifica \(22\ne38\) para \((1,2,1,2)\). Para \((0,2,m,0)\), \(m\ge1\), el mismo recuento da \(1+b(2^m)=2^{m+1}\): el único ciclo no trivial se obtiene eligiendo un subconjunto no vacío de \(\{2,\ldots,m+2\}\) y recorriéndolo en orden decreciente después del 1. Esta extensión se demuestra en la nota. \oeis{A373183} · \oeis{A329369} · \oeis{A357990}.
+
+\sect{A077653. Máximos de una órbita par}
+La recurrencia lleva \((x,y,z)\) a \((y,z,|z-y-x|)\). Desde \((2,4,4)\) se llega en cinco pasos a \((0,8,2)\). Sea \(B(j,d)=(2j,2d,2(j+1))\). Dos pasos llevan \(B(j,d+1)\) a \(B(j+1,d)\), y uno lleva \(B(j,0)\) a \(B(0,j+1)\). Se alcanzan todos los \(B(0,k)\), \(k\ge4\). La órbita no está acotada y todos sus máximos son pares. Para cada desplazamiento entero \(w\) existen índices arbitrariamente grandes \(n=q^2-w\), con \(q\) impar, donde \(\lfloor\sqrt{n+w}\rfloor=q\). Lean refuta así la afirmación para semillas arbitrarias. \oeis{A077653}.
+
+\clearpage
+\section*{Representaciones y pruebas aritméticas finitas}
+\sect{A270594(ii). Dos polinomios impresos que omiten 6}
+Escríbase \(p(y)=y(3y+1)/2\), \(T(y)=y(y+1)/2\), \(q(z)=z(3z+2)\). La primera expresión \(p(y)^2+2p(y)+q(z)\) omite la clase \(2\bmod4\). En efecto, \(t^2+2t\bmod4\) es 0 o 3 y \(q(z)\bmod4\) es 0 o 1. La segunda es \(2p(y)^2+T(y)+q(z)\), con tres sumandos no negativos. Para un valor de a lo sumo 6 se necesitan \(p(y)\le1\) y \(q(z)\le6\), esto es, \(y=0,-1\) y \(z=-1,0,1\). Los dos primeros sumandos dan 0 o 2 y el último da 0, 1 o 5. Ninguna combinación da 4 o 6. Lean acredita ambos fallos. Las expresiones repiten \(y\) y omiten \(x\) en la entrada. Con \(p(x)^2\) en el primer sumando de cada fórmula, el 6 sí se representa. La universalidad de esas modificaciones queda abierta. \oeis{A270594} · \href{https://github.com/lefttosolve2/open-math-agents/pull/44055/files}{Antecedente relativo a la parte (i)}.
+
+\sect{A293190(ii). Un intervalo sin valores primos de \(2z+3\)}
+Los extremos \(8158^3=542939080312\) y \(736844^2=542939080336\) encierran 25 enteros contando ambos extremos. Para cada \(z\), en orden creciente, un divisor propio de \(2z+3\) es
+\[
+\begin{gathered}
+13,\ 991,\ 3,\ 7,\ 5,\ 3,\ 449941,\ 19,\ 3,\ 5,\ 7,\ 3,\ 1889,\\
+11,\ 3,\ 17,\ 823,\ 3,\ 63313,\ 5,\ 3,\ 241,\ 71,\ 3,\ 5 .
+\end{gathered}
+\]
+Lean verifica cada división. El polinomio alternativo \(20z^2+3\) toma un valor primo en \(z=8158^3+1\). El archivo contiene un certificado de Lucas en Python. Así, este intervalo refuta la lectura lineal y satisface la lectura disyuntiva. Hemer ya documentó este par de potencias. \oeis{A293190} · \href{https://doi.org/10.1007/BF02589282}{Hemer (1954)}.
+
+\sect{A279821. Un compuesto fuera de la lista de once}
+Sea \(T_m=[X^m](1+X+X^2)^m\). El entero \(m=1\,316\,632\,279=31\cdot42\,472\,009\) es producto de dos primos distintos y excede todos los once índices de la lista propuesta. Para probar \(T_m\equiv1\pmod m\), sea \(L=X^{-1}+1+X\). Entonces \(T_j\) es el término constante de \(L^j\). Para \(p\) primo y \(0\le d<p\), se tiene \(L^{pa+d}\equiv L(X^p)^aL^d\pmod p\). Los exponentes de \(L^d\) están entre \(-d\) y \(d\), de modo que el único divisible por \(p\) es 0. Extraer el término constante da \(T_{pa+d}\equiv T_aT_d\pmod p\).
+
+Las cifras de \(m\) en base 31, de menor a mayor peso, son \(0,25,19,20,30,14,1\). En base \(42\,472\,009\) son \(0,31\). En ambos casos el producto de los \(T_d\) da residuo 1, calculable con \(T_d=\sum_{j=0}^{\lfloor d/2\rfloor}\binom d{2j}\binom{2j}j\). Un certificado de Lucas con base 7 demuestra la primalidad del factor mayor. El teorema chino de los restos concluye la prueba. Lean verifica estos pasos. \oeis{A279821} · \href{https://arxiv.org/abs/math/0407326}{Deutsch y Sagan}.
+
+\sect{A100056. Variación de la permutación áurea}
+Para \(n=5\) se ordenan \(1,\ldots,5\) por la parte fraccionaria de \(j(1+\sqrt5)/2\). El orden resultante es \((5,2,4,1,3)\) y la suma de saltos absolutos es \(3+2+3+2=10\). El orden \((2,5,1,4,3)\) da \(3+4+3+1=11\). Lean certifica el orden por comparaciones exactas y refuta la maximalidad. Los comentarios del certificado extienden la desigualdad a todo \(n\ge5\) mediante cotas sobre caminos y ciclos. \oeis{A100056} · \href{https://github.com/lefttosolve2/open-math-agents/pull/26494}{Contraejemplo previo} · \href{https://doi.org/10.4230/LIPIcs.CPM.2021.11}{Literatura sobre el máximo}.
+
+\sect{A073642. Suma de índices binarios}
+Para el logaritmo natural, \(a(11)=3+1+0=4\). Como \(e^2<9<11\), resulta \(\ln 11>2\) y, por tanto, \(11/(2\ln 11)<11/4<4\). Para \(r\ge2\), cada posición \(j=0,\ldots,r-1\) aparece como un uno exactamente \(2^{r-1}\) veces entre 0 y \(2^r-1\). Al incluir \(a(2^r)=r\) se obtiene
+\[
+ \sum_{n=1}^{2^r} a(n)=2^{r-2}r(r-1)+r.
+\]
+Al dividir por \(2^r\ln^2(2^r)\), el límite es \(1/(4\ln^2 2)>1/2\), pues \(e^{7/10}>2\) ya con cuatro términos de la serie exponencial, y \((7/10)^2<1/2\). El certificado formaliza el caso \(n=11\). \oeis{A073642}.
+
+\sect{A262945 y A270594(i). Unicidad de representaciones}
+En A262945 se cuentan pares de enteros no negativos \((x,y)\) tales que \(u=n-x^4-2y^2\) sea triangular o pentagonal ordinario. Si \(u\ge0\), la primera condición equivale a que \(8u+1\) sea un cuadrado, y la segunda exige \(u=0\) o que \(24u+1\) sea un cuadrado con raíz congruente con \(5\bmod 6\). Las cotas \(x^4\le n\) y \(2y^2\le n-x^4\) hacen exhaustiva la prueba por discriminantes. Para \(254702\) y \(283457\) se obtienen únicamente \((21,28)\) y \((10,156)\), respectivamente. Ambos índices exceden el mayor de los 55 índices de la lista propuesta, \(35750\).
+
+En A270594(i) se cuentan ternas \((t,s,z)\) tales que \(n=t(t+1)/2+s^2+[z(3z+1)/2]^2\), con \(t\ge0\), \(s\ge1\) y \(z\) entero. Para \(|z|\ge1\) se tiene \(z(3z+1)/2\ge z^2\), por lo que \(|z|^4\le n\). Para cada \(z\) y cada \(s\) acotados por los sumandos, se prueba el discriminante triangular del resto.
+\[
+\begin{array}{c|rrrrr}
+n&66738&67518&77143&131218&183543\\
+(t,s,z)&(22,74,-13)&(355,62,-4)&(374,33,7)&(507,42,4)&(604,28,2)
+\end{array}
+\]
+Cada índice de la tabla tiene exactamente la representación indicada. El caso \(66738\) ya tenía una prueba pública. \oeis{A262945} · \oeis{A270594} · \href{https://github.com/lefttosolve2/open-math-agents/pull/44055/files}{Antecedente}.
+
+\sect{A371822. Continuaciones de la fila 14}
+Cada inserción conserva el orden relativo de las etiquetas antiguas hasta una rotación. Si se eliminan las etiquetas \(15,16,17\) de la fila 17, queda una rotación de la fila publicada 14. Basta, por ello, comprobar \(14\binom{17}{3}3!=57120\) palabras. De ellas, 6044 contienen ambos patrones monótonos de longitud 6. El programa C++ encuentra como máximo 710 patrones distintos de longitud 6 entre esas 6044 palabras, inferior a \(6!=720\). Las demás ya omiten un patrón monótono. Lean certifica un patrón ausente para la fila voraz calculada y para su reverso. \oeis{A371822}.
+
+\sect{A387160 y A228058. Un término común}
+Sea \(n=15037792411941=3^2\,13^2\,29^2\,61\,439^2=61\cdot496509^2\). El primo \(61\equiv1\bmod4\) es coprimo con \(496509\), así que \(n\) pertenece a A228058. El producto de las sumas de divisores de las cinco potencias primas da
+\[
+ \sigma(n)=2\cdot3^2\cdot13^2\cdot31^3\cdot61\cdot67^2.
+\]
+Los primos impares \(3,13,61\) tienen el mismo exponente en \(n\) y en \(\sigma(n)\). Los otros dos primos impares, \(31\) y \(67\), son los sucesores primos de \(29\) y \(61\), respectivamente. Por lo tanto aparecen en A003961, que reemplaza los factores primos de \(n\) por sus sucesores. Esto cumple A351554 y la forma \(61\cdot496509^2\) da la pertenencia a A387160. Para A386430, el ejemplo cumple la condición sobre primos impares de la fórmula y su código PARI. Es distinto de 1, no es perfecto y satisface \(\sigma(n)\equiv2\bmod4\). La formulación literal del título incluye también el primo 2. \oeis{A387160} · \oeis{A228058} · \oeis{A386430}.
+
+\end{document}

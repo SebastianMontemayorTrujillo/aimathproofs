@@ -1,0 +1,114 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+oeis/A110073.lean
+'A110073.prime_cofactor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110073.prime_cofactor_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110073.ten_times_prime_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/A110408.lean
+'A110408.candidate_eq_eval10' depends on axioms: [propext, Quot.sound]
+'A110408.gcd_first_two' depends on axioms: [propext, Quot.sound]
+'A110408.dvd_all_candidates_iff' depends on axioms: [propext, Quot.sound]
+'A110408.zero_of_gcd_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.negation_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.family_increasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.family_counterexamples' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.witness_209' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.witness_20009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A110408.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/A155005.lean
+'OEIS.A155005.count_1125_mul_pow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS.A155005.proposed_divisors_at_three' does not depend on any axioms
+'OEIS.A155005.proposed_count_at_three' does not depend on any axioms
+'OEIS.A155005.conjecture_false' does not depend on any axioms
+'OEIS.A155005.index_twenty_witness' does not depend on any axioms
+'OEIS.A155005.smaller_seed_witnesses' does not depend on any axioms
+
+oeis/A277223.lean
+'A277223.sevenWitness_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.elevenWitness_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.sevenWitness_bound' depends on axioms: [propext, Quot.sound]
+'A277223.elevenWitness_bound' depends on axioms: [propext, Quot.sound]
+'A277223.arbitrarily_large_maximal' depends on axioms: [propext, Quot.sound]
+'A277223.elevenFamily_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.arbitrarily_large_eleven_ending_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.nineFamily_solutions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.arbitrarily_large_nine_ending_nine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A277223.israel_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/A279821.lean
+'A279821.centralTrinomial_eq_laurent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.centralTrinomial_digit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.prime42472009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.residue_mod_31' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.residue_mod_42472009' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A279821.not_elevenTermCompleteness' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/DigitInsertion.lean
+'Murthy.a110735_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Murthy.has_multiple_below_101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Murthy.no_multiple_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Murthy.no_interior_multiple_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Murthy.a110734_conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/binario/A073642.lean
+'OEIS.A073642.not_formula_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/binario/A373183.lean
+'OEIS.A373183.conjecture_five_false' depends on axioms: [propext]
+'OEIS.A373183.positive_parameters' depends on axioms: [propext]
+
+oeis/contraejemplos/binomiales/A081863.lean
+'A081863.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/decimal/A090287_WuConjecture2.lean
+'A090287.witness_zero' depends on axioms: [propext, Quot.sound]
+'A090287.refutes_wu_conjecture2' depends on axioms: [propext, Quot.sound]
+
+oeis/contraejemplos/divisores/A381927/A381927_Witness.lean
+'OEIS.A381927.sixteen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS.A381927.plateau_of_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/divisores/A387160.lean
+'OEIS.A387160.disjointness_refuted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS.A387160.A386430_formula_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/particiones/A365658_positive_rows.lean
+'PositiveRows.positive_multiple_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveRows.positive_row_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveRows.row84' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PositiveRows.unitary84' does not depend on any axioms
+'PositiveRows.refutes_OEIS' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/permutaciones/A100056.lean
+'A100056.disproof' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/permutaciones/A371822.lean
+'A371822.greedy_row_not_superpattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A371822.reverse_row_not_superpattern' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/primos/A293190_LinearPrimeInterval.lean
+'A293190.linearPrimeInterval_false' depends on axioms: [propext, Quot.sound]
+
+oeis/contraejemplos/recurrencias/A077653_ShiftedSquareRoot.lean
+'A077653.conjecture_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/representaciones/A262945_unique_pairs.lean
+'A262945.unique_254702' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262945.unique_283457' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A262945.uniqueness_list_false' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/representaciones/A270594/A270594_PartII.lean
+'OEIS.A270594.first_mod_four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS.A270594.second_misses_four_and_six' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OEIS.A270594.two_failed_universalities' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/contraejemplos/representaciones/A270594_unique_representations.lean
+'A270594.unique_66738' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A270594.unique_67518' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A270594.unique_77143' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A270594.unique_131218' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A270594.unique_183543' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A270594.uniqueness_list_false' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,67 @@
+
+$ python3 oeis/contraejemplos/decimal/verify.py
+216 cases; gcd range 2..7950503
+
+$ python3 oeis/contraejemplos/binario/c5.py
+0 2 1 0 4 2
+
+$ python3 oeis/contraejemplos/representaciones/verify_hits.py
+A270594 66738 [(22, 74, -13)]
+A270594 67518 [(355, 62, -4)]
+A270594 77143 [(374, 33, 7)]
+A270594 131218 [(507, 42, 4)]
+A270594 183543 [(604, 28, 2)]
+A262945 254702 [(21, 28)]
+A262945 283457 [(10, 156)]
+
+$ python3 oeis/A155005/check_witnesses.py
+12 721875 9 6 11 3
+13 815625 10 6 10 3
+14 66515625 9 7 12 1
+15 4921875 11 6 14 3
+16 2165625 12 6 13 4
+17 1753125 13 6 12 2
+20 13584375 15 6 15 9
+
+$ python3 oeis/contraejemplos/divisores/A381927/verify_lcm.py
+Attainable divisor counts: 874 maximum: 12288
+Fibers with at least 15 members: 57
+All qualifying integers in the closed interval: [19804679294400]
+Divisor-pair enumeration yields tau = 8064
+Exactly 16 qualifying divisors: [2730, 2820, 2976, 3036, 3220, 3666, 4030, 4186, 4305, 4324, 4485, 5005, 5781, 6355, 6601, 6721]
+
+$ python3 oeis/contraejemplos/divisores/A381927/verify_valuations.py
+Uniform tau bound: 17819
+Visited nodes: 1370433 leaves: 579 multiple checks: 3807
+All qualifying integers in the closed interval: [19804679294400]
+
+A371822 (C++20)
+continuations: 57120
+with both monotone patterns: 6044
+maximum among those with both: 710
+6-superpatterns: 0
+patterns in computed greedy row: 710
+patterns in Arnarson's independent example: 720
+n=15 candidates=210 bestScore=16540
+n=16 candidates=240 bestScore=34175
+n=17 candidates=272 bestScore=70116
+n=2 candidates=2 bestScore=2
+n=3 candidates=6 bestScore=4
+n=4 candidates=12 bestScore=8
+n=5 candidates=20 bestScore=15
+n=6 candidates=30 bestScore=28
+n=7 candidates=42 bestScore=55
+n=8 candidates=56 bestScore=109
+n=9 candidates=72 bestScore=221
+n=10 candidates=90 bestScore=452
+n=11 candidates=110 bestScore=935
+n=12 candidates=132 bestScore=1949
+n=13 candidates=156 bestScore=3977
+n=14 candidates=182 bestScore=8076
+n=15 candidates=210 bestScore=16540
+n=16 candidates=240 bestScore=34175
+n=17 candidates=272 bestScore=70116
+
+$ python3 oeis/A277223/verify.py
+All positive solutions up to 1395: [7]
+All positive solutions up to 747: [11]
