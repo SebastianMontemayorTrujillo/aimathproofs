@@ -13,6 +13,8 @@ lake exe cache get
 
 El archivo `lean-toolchain` fija Lean 4.36.0 y `lake-manifest.json` fija mathlib y sus dependencias. El script usa un hilo por ejecución y trata las advertencias de Lean como errores. Cada archivo informa las dependencias axiomáticas de sus teoremas principales mediante `#print axioms`. [Salida registrada](verificacion/lean.txt)
 
+La verificación falla si no encuentra certificados, si falla la búsqueda de archivos o si Lean rechaza un certificado. Para probar el comportamiento del script sin instalar Lean, ejecuta `python3 -m unittest discover -s tests` desde la raíz. Estas pruebas usan comandos simulados de Lake y Lean.
+
 ## Verificaciones independientes
 
 La salida registrada cubre las comprobaciones de Python y C++ ejecutadas al preparar la colección. [Salida de los programas](verificacion/calculos.txt)
