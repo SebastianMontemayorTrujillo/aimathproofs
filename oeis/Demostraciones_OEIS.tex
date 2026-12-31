@@ -270,33 +270,34 @@ D_6(n)&\le D_6(n-1), & D_6(n)<D_6(n-1)&\iff n\ge66,\\
 D_6(n)&\le D_6(n+1), & D_6(n)<D_6(n+1)&\iff n\ge62.
 \end{aligned}
 \]
-La primera subida ocurre de 62 a 63. Los recuentos de 63 y 64 coinciden. A partir del par 66, ambos vecinos impares tienen siempre más particiones de seis partes.
+La primera subida ocurre de 62 a 63. Los recuentos de 63 y 64 coinciden. Desde el par 66, ambos vecinos impares tienen más particiones de seis partes.
 
-\textbf{Cálculo independiente hasta 667.} Reconstruimos el argumento comunicado por \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD, nota 733239}. El programa en C++ recorre los \(20\,176\,676\) prefijos admisibles de cuatro partes crecientes dentro de las cotas de búsqueda. Sea \(B\) el conjunto de diferencias positivas entre sus sumas de subconjuntos. Para añadir las dos últimas partes \(x<y\), ambas mayores que las anteriores, se exige que
+\textbf{Comparaciones finitas.} El teorema \thm{SixExact.finite_comparisons} cubre el \href{https://github.com/lefttosolve2/open-math-agents/pull/423616}{paso H2 de la reducción para seis partes}. Prueba que \(D_6(126)<D_6(127)\) y que \(D_6(n)\) es menor que ambos recuentos vecinos para cada par \(128\le n\le664\).
+
+\textbf{Cálculo independiente.} Siguiendo a \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD, nota 733239}, el programa en C++ recorre \(20\,176\,676\) prefijos admisibles de cuatro partes crecientes para totales hasta 667. Si \(B\) es el conjunto de diferencias positivas entre sus sumas de subconjuntos, las dos últimas partes \(x<y\), mayores que las anteriores, deben satisfacer
 \[
  B\cap\{x,y,y-x,x+y\}=\varnothing.
 \]
-En efecto, esos cuatro valores son las diferencias positivas posibles entre \(0,x,y,x+y\). Cada coincidencia con una diferencia anterior produce una colisión, y toda colisión surge así. Por ejemplo,
+La condición basta porque esas son todas las diferencias positivas entre las traslaciones \(0,x,y,x+y\) de las sumas iniciales. En el punto de transición se obtiene
 \[
  D_6(665)=956\,502\,041,\quad D_6(666)=907\,038\,784,\quad D_6(667)=972\,502\,028.
 \]
 
-\textbf{Doce comparaciones para el intervalo infinito.} Sea \(K=43\,545\,600\). Para todo \(m\ge665\) se usa una cota superior. Si \(m\) es impar, se usa además una cota inferior.
+\textbf{Cotas polinómicas.} El paso H3, \thm{SixExact.polynomial_bounds}, da para \(K=43\,545\,600\) y todo \(m\ge665\) una cota superior y, cuando \(m\) es impar, también una inferior.
 \[
  K D_6(m)\le p(m),\qquad p(m)-e(m)\le K D_6(m)\quad\text{si }m\text{ es impar}.
 \]
-En cada clase módulo 12, \(p\) tiene grado cinco y \(e\) es cuadrático en las clases impares. En el argumento de @Value-DD, \(p\) se obtiene contando las colisiones y sus intersecciones de rango dos. La contribución de rango tres da el margen \(e\).
+En cada clase módulo 12, \(p\) tiene grado cinco y \(e\) es cuadrático en las clases impares. El argumento de @Value-DD obtiene \(p\) contando colisiones e intersecciones de rango dos. Las de rango tres dan el margen \(e\).
 
-Escribimos \(n=n_0+12t\), donde \(n_0\in\{666,668,670,672,674,676\}\) y \(t\ge0\) es entero. Para cada elección de \(n_0\) y \(\delta\in\{-1,1\}\), el término de grado cinco se cancela y se obtiene
+Para \(n=n_0+12t\), con \(n_0\in\{666,668,670,672,674,676\}\), \(t\) entero no negativo y \(\delta\in\{-1,1\}\), se cancela el término de grado cinco. En los doce casos, la diferencia es una cuártica en \(t\) con coeficientes positivos, de modo que
 \[
  K\bigl(D_6(n+\delta)-D_6(n)\bigr)\ge p(n+\delta)-e(n+\delta)-p(n)>0.
 \]
-Las doce diferencias son polinomios de grado cuatro con todos sus coeficientes positivos al desarrollarlos en potencias de \(t\).
 
-\textbf{Prueba en Lean.} El archivo \thm{Six.lean} obtiene las mismas cotas por otra vía. Adapta la \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{prueba de cinco partes de @mjkang-estrella} mediante una función generadora racional con \(679\,764\) decisiones de subdivisión. Los pasos de 1 a 122 dan una recurrencia de orden \(1+\cdots+122=7\,503\). Basta verificar sus primeros \(7\,503\) valores positivos para identificar el recuento con un polinomio de quinto grado según la paridad más correcciones periódicas de grado a lo sumo tres.
+\textbf{Prueba en Lean.} Adaptamos la \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{prueba de cinco partes de @mjkang-estrella}. En \(194\,584\) pasos se retira una restricción y se restan los casos en que se cumple la igualdad prohibida, despejando una variable. En otros \(8\,981\) pasos se distinguen los tres órdenes posibles de dos variables. La función generadora resultante da una recurrencia de orden \(1+\cdots+122=7\,503\). Lean verifica que una quíntica según la paridad con correcciones periódicas de grado a lo sumo tres satisface la misma recurrencia y coincide con el recuento en los primeros \(7\,503\) índices positivos.
 
-\textbf{Alcance de la verificación.} \thm{SixExact.from_certificate} usa los axiomas habituales de Lean y presupone una comprobación booleana. \thm{SixExact.pivot_check} la resuelve con \thm{native_decide}. El resultado final depende también del compilador de Lean. El \href{https://lefttosolve.com/join.txt}{verificador de Left to Solve} excluye este método.
+\textbf{Verificación.} En cada uno de los 164 bloques, \texttt{eval\%} propone enteros y el núcleo de Lean los comprueba con \thm{decide +kernel}. Bastan los tres axiomas habituales de Lean.
 
-\textbf{Consecuencia.} Sumando el caso de seis partes y las comparaciones de la página anterior para \(j\ge7\), se deduce \(T(N)\le T(N-1)\) para todo par \(0<N\le138\), con desigualdad estricta si y solo si \(N\ge66\). La extensión de 126 a 138 comparte la dependencia del compilador.
+\textbf{Consecuencia.} Al sumar las comparaciones de seis partes y las de la página anterior para \(j\ge7\), resulta \(T(N)\le T(N-1)\) para todo par \(0<N\le138\), con desigualdad estricta si y solo si \(N\ge66\).
 
 \end{document}

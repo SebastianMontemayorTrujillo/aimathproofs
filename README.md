@@ -6,7 +6,7 @@ Demostraciones y contraejemplos para sucesiones de la [OEIS](https://oeis.org/).
 
 ## Por dónde empezar
 
-- **Una conjetura con resultados parciales.** Para [A275972](oeis/Informe.md#a275972) están demostradas las dos comparaciones para [cinco partes](oeis/A275972/README.md) y [seis partes](oeis/A275972/Six/README.md) en todo total par positivo. El caso de seis partes confía en el compilador de Lean para un cálculo. La conjetura completa queda verificada hasta `n = 80`.
+- **Una conjetura con resultados parciales.** Para [A275972](oeis/Informe.md#a275972) están demostradas las dos comparaciones para [cinco partes](oeis/A275972/README.md) y [seis partes](oeis/A275972/Six/README.md) en todo total par positivo. El núcleo de Lean verifica ambas pruebas. La conjetura completa queda verificada hasta `n = 80`.
 - **Una clasificación.** [A365658](oeis/Informe.md#a365658) determina todas las filas positivas. Son la 1, la 2 y los múltiplos de 4. La ficha distingue este teorema del contraejemplo de Aviv Orly en la fila 60.
 - **Un contraejemplo.** [A081863](oeis/contraejemplos/binomiales/A081863.md) da el valor exacto en `n = 280`. El compuesto 561 pasa el criterio propuesto para detectar primos.
 - **Una prueba con cálculo externo.** [A381927](oeis/Informe.md#a381927) tiene dos términos consecutivos iguales. Lean certifica los testigos y dos programas en Python descartan todos los candidatos menores.
@@ -33,7 +33,7 @@ Los [certificados Lean](oeis/README.md#lean) se comprueban por separado. El [inf
 
 ## English
 
-[A275972](oeis/Informe.md#a275972) has Lean proofs of both comparisons for exactly [five](oeis/A275972/README.md) and [six](oeis/A275972/Six/README.md) parts at every positive even total. The six-part proof uses `native_decide` for one computation and therefore trusts the Lean compiler. The [larger sizes](oeis/A275972/SixPlus.md) remain partially resolved. Lean verifies the full sequence conjecture through 80.
+[A275972](oeis/Informe.md#a275972) has Lean proofs of both comparisons for exactly [five](oeis/A275972/README.md) and [six](oeis/A275972/Six/README.md) parts at every positive even total. Lean’s kernel checks both proofs, including the finite computations. The [larger sizes](oeis/A275972/SixPlus.md) remain partially resolved. Lean verifies the full sequence conjecture through 80.
 
 Browse [results by topic](oeis/README.md), the [machine-readable catalog](oeis/catalogo.csv) or [research questions](oeis/Pendientes.md). This collection pairs OEIS proofs and counterexamples with Lean certificates and independent computations. It was prepared with AI assistance.
 

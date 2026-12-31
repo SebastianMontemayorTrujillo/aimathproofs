@@ -9,7 +9,7 @@ Una partición estricta de [A275972](https://oeis.org/A275972) es un conjunto de
 - **Seis o más partes hasta 126.** Para todo impar $n\le125$, $T(n+1)\le T(n)$, con desigualdad estricta si y solo si $n\ge65$ en ese intervalo. El núcleo de Lean verifica los 64 recuentos de 63 a 126 mediante `A275972.tail_from_63` y deduce `A275972.tail_through_125`. Se obtiene $T(63)=T(64)=1$, $T(65)=3$, $T(66)=2$, $T(125)=15974$ y $T(126)=11880$. Siete partes exigen al menos 128 sumas distintas en el intervalo de 0 a $N$, así que solo contribuyen las de seis partes.
 - **Una familia infinita.** Para cada $j\ge7$ y cada par $0<N\le 2^j+10$, `SixParts.six_near` prueba $D_j(N)\le D_j(N-1)$. El límite depende del número de partes. Por ejemplo, para $j=7$ llega a 138. A esa altura también hay particiones de seis partes, cuyo recuento queda fuera del primer resultado.
 
-**Consecuencia con el cálculo compilado.** El [resultado para exactamente seis partes](Six/README.md) cubre ahora todos los pares positivos. Para $0<N\le138$ par y todo $j\ge7$, se cumple $N\le2^j+10$. Sumando por tamaños se deduce $T(N)\le T(N-1)$ hasta 138, con desigualdad estricta desde 66. Hasta 64 solo puede contribuir el tamaño seis y sus recuentos dan igualdad. La extensión de 126 a 138 es una deducción en prosa y usa el cálculo con `native_decide`.
+**Consecuencia hasta 138.** El [resultado para exactamente seis partes](Six/README.md) cubre todos los pares positivos. Para $0<N\le138$ par y todo $j\ge7$, se cumple $N\le2^j+10$. Sumando por tamaños se deduce $T(N)\le T(N-1)$ hasta 138, con desigualdad estricta desde 66. Hasta 64 solo puede contribuir el tamaño seis y sus recuentos dan igualdad. La extensión de 126 a 138 es una deducción en prosa a partir de los dos teoremas de Lean.
 
 ## Qué cambia al bajar el total en uno
 
@@ -42,7 +42,7 @@ En el único total excepcional, `SixParts.odd_witness` construye un elemento de 
 
 ## Qué queda por demostrar
 
-`SixParts.tail_of_boundary` demuestra que bastan dos comparaciones. **H2** pide $|E|\le|O|$ para exactamente seis partes. Por `compare_size`, se deduce del [teorema local para seis partes](Six/README.md), con su dependencia del compilador. **H3** pide esa comparación para cada $j\ge7$ cuando $N\ge2^j+12$ es par. Estas condiciones por tamaño son suficientes para la desigualdad de la suma. La conjetura de [A275972](https://lefttosolve.com/p/oeis-a275972) también incluye la comparación con el impar siguiente.
+`SixParts.tail_of_boundary` demuestra que bastan dos comparaciones. **H2** pide $|E|\le|O|$ para exactamente seis partes. Por `compare_size`, se deduce del [teorema para seis partes](Six/README.md). **H3** pide esa comparación para cada $j\ge7$ cuando $N\ge2^j+12$ es par. Estas condiciones por tamaño son suficientes para la desigualdad de la suma. La conjetura de [A275972](https://lefttosolve.com/p/oeis-a275972) también incluye la comparación con el impar siguiente.
 
 En el [tablón público](https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0), @Value-DD comunicó argumentos con cálculos para seis y siete partes por separado (notas 733239 y 772659). @sunidhiashtekar describió la cancelación y el criterio de las dos sumas (nota 1669574). Los lemas iniciales de este archivo adaptan la [reducción R2](https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/reductions/oeis-a275972.R2.lean) y la cota de @a458312 bajo [Apache 2.0](LICENSE) con el [aviso original](NOTICE).
 
@@ -50,9 +50,10 @@ La [reducción incorporada en Left to Solve](https://github.com/lefttosolve2/ope
 
 ## Reproducir
 
-Desde la raíz, con las [dependencias del proyecto](../README.md#lean), ejecuta los dos certificados. El recuento finito puede tardar varios minutos.
+Desde la raíz, con las [dependencias del proyecto](../README.md#lean), ejecuta los tres certificados. Los recuentos pueden tardar varios minutos.
 
 ```sh
 lake env lean -j 1 --error=warning oeis/A275972/SixPlus.lean
+lake env lean -j 1 --error=warning oeis/A275972/Six.lean
 lake env lean -j 1 --error=warning oeis/A275972.lean
 ```

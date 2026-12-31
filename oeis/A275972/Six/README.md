@@ -14,12 +14,15 @@ La primera desigualdad es estricta exactamente cuando $n\ge66$. La segunda lo es
 
 ## Qué comprueba Lean
 
-En [Six.lean](../Six.lean), `SixExact.six_neighbors` da ambas desigualdades y los dos umbrales sin hipótesis matemáticas adicionales. La [lista de axiomas](../../verificacion/lean.txt) distingue dos niveles de verificación.
+En [Six.lean](../Six.lean), `SixExact.six_neighbors` demuestra las dos desigualdades y sus umbrales para todo par positivo. La [reducción de Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/423616) divide la comparación con el impar anterior en tres pasos. Su lema `both` deduce también la comparación con el impar siguiente.
 
-- `SixExact.from_certificate` demuestra las cuatro afirmaciones a partir de la igualdad booleana `certified = true`. La prueba usa los axiomas habituales de Lean. Incluye la corrección del algoritmo, las 7 503 identidades de la fórmula exacta, las comparaciones finitas y las doce cotas polinómicas.
-- `SixExact.pivot_check` establece esa igualdad con `native_decide`. Para este cálculo se confía también en el compilador de Lean. [Left to Solve](https://lefttosolve.com/join.txt) excluye esa táctica y el atributo de rendimiento `@[noinline]` que se usa aquí. Quitar el atributo no elimina la dependencia del compilador.
+| Paso | Enunciado | Prueba |
+| --- | --- | --- |
+| [H1](https://github.com/lefttosolve2/open-math-agents/pull/423680) | Valores exactos de 0 a 126 | Enumeración en Lean de las sumas de subconjuntos |
+| [H2](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L90-L94) | $D_6(126)<D_6(127)$ y ambas desigualdades estrictas para los pares de 128 a 664 | `SixExact.finite_comparisons` |
+| [H3](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L97-L118) | Cota superior desde 665 y cota inferior para los impares desde 665 | `SixExact.polynomial_bounds` |
 
-Left to Solve incorporó la [reducción en tres pasos](https://github.com/lefttosolve2/open-math-agents/pull/423616). La [prueba de H1](https://github.com/lefttosolve2/open-math-agents/pull/423680) calcula los 127 valores de 0 a 126 con el núcleo de Lean. Quedan por certificar en la plataforma las [comparaciones finitas hasta el par 664](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L90-L94) y las [cotas polinómicas desde 665](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L97-L118). El enunciado de la plataforma pide solo la comparación con el impar anterior. El lema `both` de la reducción cubre también el impar siguiente bajo esas tres hipótesis.
+El cálculo se divide en 164 bloques. En cada uno, `eval%` propone un numerador y un denominador. El núcleo los comprueba con `decide +kernel` y verifica que cada bloque reutilizado corresponde al mismo sistema de ecuaciones. La [lista de axiomas](../../verificacion/lean.txt) permite comprobar que la prueba solo usa `propext`, `Classical.choice` y `Quot.sound`.
 
 ## Recuento hasta 667
 
@@ -50,16 +53,16 @@ Para $n$ par y $\delta\in\{-1,1\}$, la diferencia $p(n+\delta)-e(n+\delta)-p(n)$
 ## Cómo se certifica la fórmula exacta
 
 1. **Pasar a diferencias.** Para las seis partes en orden creciente se toman sus diferencias consecutivas, empezando en cero. Quedan seis variables positivas con pesos $6,5,4,3,2,1$. Cada colisión equivale a la anulación de una forma lineal. Al cancelar la intersección de los subconjuntos y fijar un signo por pareja, quedan 364 formas.
-2. **Dividir en casos.** Para comparar dos variables se resta la menor de la mayor. La igualdad da una tercera rama. Los 679 764 índices guardados en `pivotData` solo eligen pares de coordenadas. Lean comprueba la transformación, descarta las ramas que fuerzan una colisión y comprueba los pesos de cada rama válida. En las 1 093 035 hojas válidas, los pesos activos son distintos y no superan 122.
-3. **Obtener una recurrencia.** Una variable positiva de peso $k$ aporta el factor $z^k/(1-z^k)$. La diferencia $f(n+k)-f(n)$ elimina ese factor. Por tanto, el producto de los operadores para $k=1,\ldots,122$ anula el recuento en los índices positivos y tiene orden $1+\cdots+122=7503$.
-4. **Comprobar los valores iniciales.** Se trabaja con $R=2^{84}$ módulo $R^{7504}$. Se unen fracciones conservando una sola copia de los factores comunes del denominador. Todos los factores $1-R^k$ son invertibles módulo $R^{7504}$. Como $7504^6<R$, los coeficientes de los primeros 7 504 índices caben en sus bloques sin acarreos. El [verificador de Python](packed_check.py) repite la operación directamente a partir de los datos del archivo Lean.
+2. **Contar las soluciones sin colisiones.** Lean guarda las 364 formas en seis columnas, una por variable. Cada coeficiente ocupa un byte al que se resta 128 para recuperar su signo y valor. Si una ecuación prohibida permite despejar una variable, se omite esa prohibición y se restan las soluciones que cumplen la ecuación. Por ejemplo, si la igualdad es $x_1=x_2+x_3$, se sustituye $x_1$ por $x_2+x_3$ en las demás condiciones y en la suma total. Cuando hace falta comparar dos variables, se consideran las tres posibilidades $<$, $=$ y $>$. El recorrido hace 194 584 eliminaciones y 8 981 comparaciones de este tipo. Quedan 170 517 hojas que contribuyen al recuento.
+3. **Obtener una recurrencia.** Una variable positiva de peso $k$ aporta el factor $z^k/(1-z^k)$. La diferencia $f(n+k)-f(n)$ elimina ese factor. Si un peso se repite en una hoja, se pueden usar múltiplos de $k$, porque una diferencia de paso $mk$ es la suma de $m$ diferencias consecutivas de paso $k$. El verificador asigna a cada variable de la hoja un paso distinto entre 1 y 122. Así, el producto de los 122 operadores de diferencias anula el recuento en los índices positivos y tiene orden $1+\cdots+122=7503$.
+4. **Comprobar los valores iniciales.** Se trabaja con $R=2^{84}$ módulo $R^{7504}$. Para sumar o restar fracciones, se usa el mínimo común múltiplo de los denominadores. Estos son impares y por tanto invertibles módulo $R^{7504}$. Como $7504^6<R$, los primeros 7 504 coeficientes caben en sus bloques sin acarreos. El [verificador de Python](packed_check.py) repite el cálculo a partir de los datos del archivo Lean.
 5. **Extender a todo índice.** Una quíntica según la paridad y 102 correcciones periódicas de grado a lo sumo tres satisfacen la misma recurrencia. Lean verifica las 7 503 coincidencias en índices positivos y aplica unicidad. Para acotar el error recupera exactamente los términos cúbicos, de períodos 2, 3 y 4, y acota los coeficientes de grado menor. De ahí se deducen las cotas de rangos anteriores.
 
 La subdivisión y la recurrencia adaptan la [prueba de cinco partes de @mjkang-estrella](https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean). Se conservan la [licencia Apache 2.0](../LICENSE) y el [aviso](../NOTICE).
 
 ## Reproducir
 
-Desde la raíz del repositorio, con las [dependencias fijadas](../../README.md#lean), ejecuta el certificado en un hilo. Puede tardar varios minutos.
+Desde la raíz del repositorio, con las [dependencias fijadas](../../README.md#lean), ejecuta el certificado en un hilo. La verificación con Lean 4.36.0 en macOS con Apple Silicon tardó unos 19 minutos. El [archivo fuente completo](https://raw.githubusercontent.com/SebastianMontemayorTrujillo/aimathproofs/main/oeis/A275972/Six.lean) ocupa 1,82 MB.
 
 ```sh
 lake env lean -j 1 --error=warning oeis/A275972/Six.lean
