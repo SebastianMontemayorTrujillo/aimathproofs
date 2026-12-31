@@ -1,6 +1,50 @@
 # OEIS
 
-El documento incluye los argumentos matemáticos, el alcance de los certificados y los antecedentes conocidos. El informe enlaza también los resultados parciales y sus verificadores. [PDF](Demostraciones_OEIS.pdf) · [LaTeX](Demostraciones_OEIS.tex) · [Informe](Informe.md)
+[Inicio](../README.md) · [Informe](Informe.md) · [Catálogo CSV](catalogo.csv) · [PDF](Demostraciones_OEIS.pdf) · [LaTeX](Demostraciones_OEIS.tex) · [Problemas para investigar](Pendientes.md)
+
+## Resultados por tema
+
+Cada enlace abre la ficha del resultado con su enunciado, alcance, certificado y antecedentes. Los métodos para [revisar Lean](#lean) y [repetir los cálculos](#verificaciones-independientes) están al final.
+
+**Particiones, permutaciones y recurrencias**
+
+- [A365658 · Clasificación de las filas positivas](Informe.md#a365658)
+- [A100056 · La permutación áurea pierde en n = 5](Informe.md#a100056)
+- [A371822 · Las pautas que faltan en la fila 17](Informe.md#a371822) · Lean y C++
+- [A077653 · Una órbita par y no acotada](Informe.md#a077653)
+
+**Divisibilidad y funciones aritméticas**
+
+- [A081863 · Por qué 561 pasa una prueba de primalidad](Informe.md#a081863)
+- [A110073 · Una familia exacta y una conjetura general refutada](Informe.md#a110073)
+- [A381927 · Los mínimos en 15 y 16 coinciden](Informe.md#a381927) · Lean y Python
+- [A387160 y A386430 · Un término común con A228058 y el papel del primo 2](Informe.md#a387160)
+- [A279821 · Un coeficiente trinomial fuera de la lista](Informe.md#a279821)
+- [A293190(ii) · Un intervalo donde 2z+3 siempre es compuesto](Informe.md#a293190ii)
+
+**Cifras y escritura binaria**
+
+- [A090287 · Un contraejemplo a la segunda conjetura de Wu](Informe.md#a090287)
+- [A110408 y A110409 · Concatenaciones divisibles por 11](Informe.md#a110408-y-a110409)
+- [A110734 y A110735 · Inserciones de cifras sin múltiplos](Informe.md#a110734-y-a110735)
+- [A155005 · Cuántos divisores aparecen como subcadenas](Informe.md#a155005)
+- [A277223 · Máximos 7 y 11 para la suma de cifras](Informe.md#a277223)
+- [A073642 · El índice 11 rompe la cota logarítmica](Informe.md#a073642)
+- [A373183 · Dos fallos de la conjetura 5](Informe.md#a373183)
+
+**Representaciones de enteros**
+
+- [A262945 · Dos pares únicos fuera de la lista](Informe.md#a262945)
+- [A270594(i) · Cinco excepciones a la lista de unicidad](Informe.md#a270594i)
+- [A270594(ii) · Dos polinomios que omiten el 6](Informe.md#a270594ii)
+
+## Cómo leer el catálogo
+
+El [CSV en UTF-8](catalogo.csv) tiene una fila por sucesión y resultado. Las rutas parten de este directorio. Varios resultados comparten certificado. La columna `teorema` señala una declaración principal del [registro](verificacion/lean.txt) y `evidencia` indica si la conclusión requiere además Python o C++.
+
+La columna `left_to_solve_id` contiene el identificador de la ficha externa. Por ejemplo, [oeis-a365658](https://lefttosolve.com/p/oeis-a365658) trata la fila 60. Consulta `alcance_externo` antes de equiparar los resultados. Una celda vacía significa que no se encontró una ficha directa el 31 de diciembre de 2026.
+
+Para comprobar que todos los certificados están en el catálogo y que sus teoremas figuran en el registro, ejecuta `python3 -m unittest discover -s tests -p 'test_catalogo.py'` desde la raíz.
 
 ## Lean
 

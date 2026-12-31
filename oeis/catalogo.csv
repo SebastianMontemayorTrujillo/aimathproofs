@@ -1,0 +1,24 @@
+oeis,resultado,tipo_local,evidencia,ficha,archivo_lean,teorema,left_to_solve_id,alcance_externo
+A073642,Cota logarítmica en 11,contraejemplo,Lean,Informe.md#a073642,contraejemplos/binario/A073642.lean,OEIS.A073642.not_formula_bound,oeis-a073642,Otra identidad
+A077653,"Máximos de la órbita de (2,4,4)",contraejemplo,Lean,Informe.md#a077653,contraejemplos/recurrencias/A077653_ShiftedSquareRoot.lean,A077653.conjecture_false,oeis-a077653,Refutación para ternas arbitrarias
+A081863,Valor exacto en 280 y fallo del criterio,contraejemplo,Lean,Informe.md#a081863,contraejemplos/binomiales/A081863.lean,A081863.counterexample,,
+A090287,Conjetura 2 de Wu para toda longitud,contraejemplo,Lean,Informe.md#a090287,contraejemplos/decimal/A090287_WuConjecture2.lean,A090287.refutes_wu_conjecture2,,
+A100056,Variación de la permutación áurea en 5,contraejemplo,Lean,Informe.md#a100056,contraejemplos/permutaciones/A100056.lean,A100056.disproof,oeis-a100056,Mismo testigo
+A110073,Equivalencia para 10q con q primo mayor que 5,teorema,Lean,Informe.md#a110073,A110073.lean,A110073.ten_times_prime_iff,oeis-a110073,Refutación de la necesidad general fuera de esta familia
+A110408,Concatenaciones sin primos,contraejemplo,Lean,Informe.md#a110408-y-a110409,A110408.lean,A110408.family_counterexamples,oeis-a110408,Refutación puntual
+A110409,Ceros por divisibilidad de ambos bloques por 11,teorema,Lean,Informe.md#a110408-y-a110409,A110408.lean,A110408.family_counterexamples,,
+A110734,Ceros con inserción interior,contraejemplo,Lean,Informe.md#a110734-y-a110735,DigitInsertion.lean,Murthy.a110734_conjecture_false,oeis-a110734,Refutación de la positividad eventual
+A110735,Ceros con inserción en ambos extremos e interior,contraejemplo,Lean,Informe.md#a110734-y-a110735,DigitInsertion.lean,Murthy.a110735_conjecture_false,oeis-a110735,Refutación de la positividad universal
+A155005,Conteo 4t+7 desde t=2,teorema,Lean,Informe.md#a155005,A155005.lean,OEIS.A155005.count_1125_mul_pow,oeis-a155005,Formalización externa cuestionada
+A262945,Unicidad en 254702 y 283457,contraejemplo,Lean,Informe.md#a262945,contraejemplos/representaciones/A262945_unique_pairs.lean,A262945.uniqueness_list_false,oeis-a262945,Refutación en 254702
+A270594,Parte (i) sobre unicidad,contraejemplo,Lean,Informe.md#a270594i,contraejemplos/representaciones/A270594_unique_representations.lean,A270594.uniqueness_list_false,oeis-a270594,Refutación en 66738
+A270594,Parte (ii) sobre dos polinomios impresos,contraejemplo,Lean,Informe.md#a270594ii,contraejemplos/representaciones/A270594/A270594_PartII.lean,OEIS.A270594.two_failed_universalities,oeis-a270594,Solo parte (i)
+A277223,Máximos 7 y 11,contraejemplo,Lean,Informe.md#a277223,A277223.lean,A277223.israel_conjecture_false,oeis-a277223,Refutación de la misma conjetura
+A279821,Lista de once términos incompleta,contraejemplo,Lean,Informe.md#a279821,A279821.lean,A279821.not_elevenTermCompleteness,,
+A293190,Parte (ii) solo para 2z+3,contraejemplo,Lean,Informe.md#a293190ii,contraejemplos/primos/A293190_LinearPrimeInterval.lean,A293190.linearPrimeInterval_false,oeis-a293190,Parte (i) sobre 2z²−1
+A365658,Clasificación de todas las filas positivas,teorema,Lean,Informe.md#a365658,contraejemplos/particiones/A365658_positive_rows.lean,PositiveRows.positive_row_iff,oeis-a365658,Refutación del criterio de A048166 con la fila 60
+A371822,Pautas ausentes al pasar de la fila 14 a la 17,contraejemplo,Lean+C++,Informe.md#a371822,contraejemplos/permutaciones/A371822.lean,A371822.greedy_row_not_superpattern,,
+A373183,Conjetura 5 sobre la identidad binaria,contraejemplo,Lean,Informe.md#a373183,contraejemplos/binario/A373183.lean,OEIS.A373183.conjecture_five_false,,
+A381927,Igualdad de los mínimos en 15 y 16,contraejemplo,Lean+Python,Informe.md#a381927,contraejemplos/divisores/A381927/A381927_Witness.lean,OEIS.A381927.plateau_of_exclusion,oeis-a381927,Infinitud con enunciado en revisión
+A386430,Versión de la fórmula restringida a primos impares,contraejemplo,Lean,Informe.md#a387160,contraejemplos/divisores/A387160.lean,OEIS.A387160.A386430_formula_counterexample,oeis-a386430,Formalización externa incluye el primo 2
+A387160,Intersección con A228058,contraejemplo,Lean,Informe.md#a387160,contraejemplos/divisores/A387160.lean,OEIS.A387160.disjointness_refuted,oeis-a387160,Refutación con enunciado en revisión
