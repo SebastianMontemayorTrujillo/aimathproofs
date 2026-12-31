@@ -8,6 +8,7 @@ Cada enlace abre la ficha del resultado con su enunciado, alcance, certificado y
 
 **Particiones, permutaciones y recurrencias**
 
+- [A275972 · Dos desigualdades para cinco partes y una verificación hasta 80](Informe.md#a275972) · Lean y Python
 - [A365658 · Clasificación de las filas positivas](Informe.md#a365658)
 - [A100056 · La permutación áurea pierde en n = 5](Informe.md#a100056)
 - [A371822 · Las pautas que faltan en la fila 17](Informe.md#a371822) · Lean y C++
@@ -61,7 +62,9 @@ La verificación falla si no encuentra certificados, si falla la búsqueda de ar
 
 ## Verificaciones independientes
 
-Desde la raíz, ejecuta `python3 tests/test_oeis.py -v` con Python 3.10 o posterior para comparar la salida de los siete programas de Python con el registro. Estas pruebas incluyen las dos búsquedas independientes de A381927.
+Desde la raíz, ejecuta `python3 tests/test_oeis.py -v` con Python 3.10 o posterior para comparar la salida de los ocho programas de Python con el registro. Estas pruebas incluyen las dos búsquedas independientes de A381927.
+
+Para [A275972](A275972/README.md), el [verificador](A275972/verify_five.py) calcula la cota para cinco partes con aritmética racional y contrasta los recuentos de 0 a 81 con una enumeración independiente.
 
 La salida registrada cubre las comprobaciones de Python y C++ ejecutadas al preparar la colección. [Salida de los programas](verificacion/calculos.txt)
 

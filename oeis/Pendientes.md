@@ -2,11 +2,11 @@
 
 [Resultados de la colección](README.md) · [Informe y antecedentes](Informe.md)
 
-Estas propuestas quedan fuera del catálogo de pruebas. Los dos primeros problemas figuraban sin solución completa en Left to Solve el 31 de diciembre de 2026. Conviene revisar las fichas antes de empezar porque los pasos pendientes pueden cambiar.
+Estas propuestas distinguen los resultados ya obtenidos de los pasos pendientes. Los dos primeros problemas figuraban sin solución completa en Left to Solve el 31 de diciembre de 2026. Conviene revisar las fichas antes de empezar porque los pasos pendientes pueden cambiar.
 
 ## A275972 · Particiones con todas las sumas distintas
 
-**Empezaría aquí.** La [clasificación de A365658](Informe.md#a365658) usa las sumas que produce cada partición. [A275972](https://oeis.org/A275972) exige además que las partes sean distintas y que dos subconjuntos diferentes nunca sumen lo mismo. Si `a(n)` cuenta esas particiones de n, se conjetura que `a(n) < a(n+1)` exactamente cuando n es par positivo.
+**El problema.** La [clasificación de A365658](Informe.md#a365658) usa las sumas que produce cada partición. [A275972](https://oeis.org/A275972) exige además que las partes sean distintas y que dos subconjuntos diferentes nunca sumen lo mismo. Si `a(n)` cuenta esas particiones de n, se conjetura que `a(n) < a(n+1)` exactamente cuando n es par positivo.
 
 **Experimento reproducible.** El [programa](exploracion/A275972.py) añade las partes en orden creciente. Si las sumas que ya se podían formar coinciden con alguna que usa la nueva parte, descarta esa rama. Desde la raíz, con Python 3.10 o posterior, este comando imprime un CSV con el total y el desglose por número de partes.
 
@@ -16,7 +16,9 @@ python3 -I oeis/exploracion/A275972.py
 
 Los 41 totales de 0 a 40 coinciden con la [tabla de OEIS](https://github.com/oeis/oeisdata/blob/68e507827919acaee9083f6f70bef6baa912ae51/seq/A275/A275972.seq#L2-L8). Para n = 37, 38 y 39 hay respectivamente **11, 8 y 22** particiones de cinco partes. Se necesitan 32 sumas distintas, contando el cero, por lo que cinco partes requieren n ≥ 31 y seis requieren n ≥ 63.
 
-**Siguiente paso.** Para cada n par de 32 a 60, comparar el conteo de cinco partes con los de n−1 y n+1. Buscar una transformación que conserve las sumas distintas al cambiar el total en una unidad y comprobar si dos particiones pueden tener la misma imagen. Es un caso acotado de los pasos [R1.H2](https://lefttosolve.com/p/oeis-a275972.R1.H2) y [R1.H3](https://lefttosolve.com/p/oeis-a275972.R1.H3), que cuentan **todas** las particiones de más de cuatro partes. [R2.H1](https://lefttosolve.com/p/oeis-a275972.R2.H1) ya da una comparación para totales suficientemente grandes con un número fijo de partes. Ninguna tabla finita demuestra la [conjetura completa](https://lefttosolve.com/p/oeis-a275972).
+**Avance.** La [demostración para cinco partes](A275972/README.md) establece las dos comparaciones con los vecinos impares. En Lean se verificaron la enumeración, las tablas hasta 81 y la deducción a partir de una estimación. También se verificó la equivalencia de la conjetura original para `0 ≤ n ≤ 80` sin suponer la estimación.
+
+**Qué falta.** Formalizar la [cota de H1](https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1), que aquí depende de geometría y cálculo externo. Para la [conjetura completa](https://lefttosolve.com/p/oeis-a275972), los pasos [R1.H2](https://lefttosolve.com/p/oeis-a275972.R1.H2) y [R1.H3](https://lefttosolve.com/p/oeis-a275972.R1.H3) comparan el total de todas las particiones de más de cuatro partes. Tras separar las de cinco, queda controlar las de seis o más. Por ejemplo, [R1.H3.R1.H2](https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H2) pide comparar su número en cada total par positivo con el del impar anterior. El resultado [R2.H1](https://lefttosolve.com/p/oeis-a275972.R2.H1) ya cubre los totales pares `n ≥ 512k·3^k` para cada tamaño fijo `k ≥ 3`. El certificado local excluye todo `n < 2^k−1`. El intervalo intermedio crece con k.
 
 ## A390107 · Una cota para la coprimalidad
 

@@ -37,6 +37,9 @@ class OEISChecks(unittest.TestCase):
     def test_a155005_witnesses(self):
         self.check_script("A155005/check_witnesses.py")
 
+    def test_a275972_five_parts(self):
+        self.check_script("A275972/verify_five.py")
+
     def test_a277223_multipliers(self):
         self.check_script("A277223/verify.py")
 

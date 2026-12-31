@@ -65,3 +65,10 @@ n=17 candidates=272 bestScore=70116
 $ python3 oeis/A277223/verify.py
 All positive solutions up to 1395: [7]
 All positive solutions up to 747: [11]
+
+$ python3 oeis/A275972/verify_five.py
+n mod 2 = 0 min error coefficients: -6591267/7 -201841/7 -253 0 0
+n mod 2 = 0 max error coefficients: 10938342/7 159597/7 826/3 0 0
+n mod 2 = 1 min error coefficients: -4888896/7 -110960/7 -58 0 0
+n mod 2 = 1 max error coefficients: 7135304/7 96128/7 466/3 0 0
+297 orbits; D5(0..81) matches direct enumeration; D5(81) = 4257

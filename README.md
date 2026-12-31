@@ -6,11 +6,12 @@ Demostraciones y contraejemplos para sucesiones de la [OEIS](https://oeis.org/).
 
 ## Por dónde empezar
 
+- **Una conjetura con resultados parciales.** [A275972](oeis/A275972/README.md) compara las particiones de cinco partes para todos los totales pares. [Lean](oeis/A275972.lean) verifica la conjetura sin restringir el número de partes hasta `n = 80`.
 - **Una clasificación.** [A365658](oeis/Informe.md#a365658) determina todas las filas positivas. Son la 1, la 2 y los múltiplos de 4. La ficha distingue este teorema del contraejemplo de Aviv Orly en la fila 60.
 - **Un contraejemplo.** [A081863](oeis/contraejemplos/binomiales/A081863.md) da el valor exacto en `n = 280`. El compuesto 561 pasa el criterio propuesto para detectar primos.
 - **Una prueba con cálculo externo.** [A381927](oeis/Informe.md#a381927) tiene dos términos consecutivos iguales. Lean certifica los testigos y dos programas en Python descartan todos los candidatos menores.
 
-El [informe](oeis/Informe.md) enlaza los 20 certificados y compara los enunciados con [Left to Solve](https://lefttosolve.com/). Por ejemplo, [A110073](oeis/Informe.md#a110073) explica cómo una búsqueda sin excepciones hasta mil millones convive con un contraejemplo mucho mayor.
+El [informe](oeis/Informe.md) enlaza los 21 certificados y compara los enunciados con [Left to Solve](https://lefttosolve.com/). Por ejemplo, [A110073](oeis/Informe.md#a110073) explica cómo una búsqueda sin excepciones hasta mil millones convive con un contraejemplo mucho mayor.
 
 ## Un contraejemplo en 216 casos
 
@@ -22,7 +23,7 @@ Desde la raíz del repositorio, con Python 3.10 o posterior, ejecuta el ejemplo 
 python3 -I oeis/contraejemplos/decimal/verify.py
 ```
 
-La salida esperada es `216 cases; gcd range 2..7950503`. Para repetir las siete comprobaciones de Python y compararlas con el [registro publicado](oeis/verificacion/calculos.txt), ejecuta el siguiente comando sin conexión.
+La salida esperada es `216 cases; gcd range 2..7950503`. Para repetir las ocho comprobaciones de Python y compararlas con el [registro publicado](oeis/verificacion/calculos.txt), ejecuta el siguiente comando sin conexión.
 
 ```sh
 python3 tests/test_oeis.py -v
@@ -32,8 +33,10 @@ Los [certificados Lean](oeis/README.md#lean) se comprueban por separado. El [inf
 
 ## English
 
+[A275972](oeis/A275972/README.md) covers the five-part case by exact arithmetic and Ehrhart reciprocity. [Lean](oeis/A275972.lean) verifies the unrestricted conjecture through 80 and proves the all-even five-part comparisons conditional on the external estimate.
+
 Browse [results by topic](oeis/README.md), the [machine-readable catalog](oeis/catalogo.csv) or [research questions](oeis/Pendientes.md). This collection pairs OEIS proofs and counterexamples with Lean certificates and independent computations. It was prepared with AI assistance.
 
 Start with [Wu’s second conjecture](oeis/contraejemplos/decimal/A090287_WuConjecture2.md). Put any positive number of copies of the same nonzero digit on both sides of **3638760318991**. The result is always composite. The first command above checks all 216 digit and length classes. The [Lean proof](oeis/contraejemplos/decimal/A090287_WuConjecture2.lean) covers every positive length.
 
-The second command runs seven offline Python checks against the recorded outputs using Python 3.10 or newer. To check the Lean certificates, install Elan and Lake, then run `lake exe cache get` and `./oeis/verificar-lean.sh` from the repository root. The first run needs network access for the pinned dependencies.
+The second command runs eight offline Python checks against the recorded outputs using Python 3.10 or newer. To check the Lean certificates, install Elan and Lake, then run `lake exe cache get` and `./oeis/verificar-lean.sh` from the repository root. The first run needs network access for the pinned dependencies.

@@ -1,4 +1,4 @@
-Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
 
 oeis/A110073.lean
 'A110073.prime_cofactor_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -24,6 +24,17 @@ oeis/A155005.lean
 'OEIS.A155005.conjecture_false' does not depend on any axioms
 'OEIS.A155005.index_twenty_witness' does not depend on any axioms
 'OEIS.A155005.smaller_seed_witnesses' does not depend on any axioms
+
+oeis/A275972.lean
+'A275972.enc_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.good_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.Good.width' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.count_eq_search' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.five_through_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.five_neighbors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.parts_by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.a_through_81' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.through_80' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 oeis/A277223.lean
 'A277223.sevenWitness_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -19,7 +19,7 @@
 {\LARGE\bfseries Demostraciones y verificaciones\\[2pt] para sucesiones de la OEIS\par}
 {\small Diciembre de 2026\par}
 
-Esta colección acompaña veinte archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
+Esta colección acompaña veintiún archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
 
 \sect{A277223. Máximos de la suma de cifras}
 Sea \(s\) la suma de cifras decimales. Se busca el mayor \(k\ge0\) tal que \(s(nk)=k\), para un entero positivo \(n\). Al sumar enteros, cada acarreo reduce en nueve la suma de cifras. Por consiguiente, \(s(x+y)\le s(x)+s(y)\). Si \(s(np)=p\), la función \(f(k)=s(nk)-k\) es no creciente en cada clase residual de paso \(p\). Además, \(s(nk)=k\) exige \(9\mid(n-1)k\).
@@ -185,5 +185,46 @@ Sea \(n=15037792411941=3^2\,13^2\,29^2\,61\,439^2=61\cdot496509^2\). El primo \(
  \sigma(n)=2\cdot3^2\cdot13^2\cdot31^3\cdot61\cdot67^2.
 \]
 Los primos impares \(3,13,61\) tienen el mismo exponente en \(n\) y en \(\sigma(n)\). Los otros dos primos impares, \(31\) y \(67\), son los sucesores primos de \(29\) y \(61\), respectivamente. Por lo tanto aparecen en A003961, que reemplaza los factores primos de \(n\) por sus sucesores. Esto cumple A351554 y la forma \(61\cdot496509^2\) da la pertenencia a A387160. Para A386430, el ejemplo cumple la condición sobre primos impares de la fórmula y su código PARI. Es distinto de 1, no es perfecto y satisface \(\sigma(n)\equiv2\bmod4\). La formulación literal del título incluye también el primo 2. \oeis{A387160} · \oeis{A228058} · \oeis{A386430}.
+
+\clearpage
+\section*{Particiones con sumas de subconjuntos distintas}
+\sect{A275972. El caso de cinco partes}
+Sea \(D_k(n)\) el número de conjuntos de \(k\) enteros positivos de suma \(n\) cuyos \(2^k\) subconjuntos tienen sumas distintas. La conjetura de \oeis{A275972} afirma que \(a(n)=\sum_k D_k(n)\) cumple \(a(n)<a(n+1)\) si y solo si \(n\) es par positivo.
+
+\textbf{Resultado para cinco partes.} Para todo \(n\) par positivo,
+\[
+ D_5(n)\le D_5(n-1), \qquad D_5(n)\le D_5(n+1).
+\]
+La primera desigualdad es estricta exactamente para \(n\ge34\) y la segunda para \(n\ge30\). Para \(n<31\) no caben 32 sumas en \([0,n]\). Los primeros valores son \(D_5(31)=D_5(32)=1\) y \(D_5(33)=3\). Queda fuera de este argumento la contribución conjunta de seis o más partes.
+
+\textbf{Recuento por inclusión y exclusión.} En una quíntupla positiva \(u\), dos subconjuntos distintos tienen igual suma si y solo si \(h\cdot u=0\) para algún \(h\in\{-1,0,1\}^5\) con ambos signos. Identificar \(h\) y \(-h\) deja 90 hiperplanos. Evitarlos excluye también las repeticiones, así que cada conjunto válido admite \(5!=120\) ordenaciones.
+
+En cada intersección \(F\) que contiene algún punto estrictamente positivo, sea \(C_F(n)\) el número de puntos enteros positivos de suma \(n\). Damos peso 1 a \(\mathbb R^5\) y peso \(\mu(F)=-\sum_{G\supsetneq F}\mu(G)\) a las demás intersecciones. Cada punto con alguna colisión recibe peso total cero. Por tanto,
+\[
+ 120D_5(n)=\sum_F\mu(F)C_F(n).
+\]
+
+\textbf{Cálculo exacto.} Cortamos \(F\cap\mathbb R_{\ge0}^5\) por el plano de suma 1. Para \(d=\dim F\), el corte tiene dimensión \(d-1\) y su interior relativo exige coordenadas positivas. Tomamos \(p\) como el mcm de 2 y de los denominadores de sus vértices. Por el \href{https://kam.mff.cuni.cz/~klazar/ehrhart.pdf\#page=1}{teorema de Ehrhart y la reciprocidad de Ehrhart--Macdonald}, \(C_F(n)\) es polinómico de grado a lo sumo \(d-1\) en cada clase módulo \(p\) para \(n\ge1\). Bastan los primeros \(d\) valores de cada clase.
+
+El programa \thm{verify_five.py} agrupa las intersecciones en 297 órbitas por permutación, interpola con fracciones exactas y agrupa los términos por período. Para cada paridad suma los mínimos y los máximos de cada coeficiente de los grupos. Si \(n\ge81\) y \(x=n-81\), obtiene
+\[
+\begin{aligned}
+ P_0(x)&=2x^4+443x^3+36700x^2+1350000x+18600000,\\
+ P_1(x)&=2x^4+478x^3+42400x^2+1660000x+24100000,\\
+ |5760D_5(n)-P_{n\bmod2}(x)|&\le 280x^2+29000x+1600000.
+\end{aligned}
+\]
+Para \(n\ge82\) par, sea \(u=n-82\). Incluso con el margen más amplio \(400x^2+50000x+1800000\) del \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1}{paso H1}, al restar la cota superior en \(n\) de la inferior en cada vecino impar resulta
+\[
+\begin{aligned}
+5760(D_5(n-1)-D_5(n))&\ge 27u^3+3559u^2+134463u+462455,\\
+5760(D_5(n+1)-D_5(n))&\ge 43x^3+6346x^2+295442x+3552480.
+\end{aligned}
+\]
+Ambas cotas son positivas. La tabla hasta 81 cubre los pares restantes.
+
+\textbf{Alcance de Lean.} \thm{five_through_81} certifica la tabla de \(D_5\). Para la sucesión completa, \thm{through_80} prueba la conjetura sin hipótesis adicionales en \(0\le n\le80\). Para cinco partes, \thm{five_neighbors} deduce ambas comparaciones suponiendo la cota de H1 para todo \(n\ge81\). La geometría y el cálculo en Python justifican esa cota fuera de Lean.
+
+\textbf{Antecedentes.} \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD} comunicó ambas comparaciones para cinco partes el 30 de noviembre de 2026 mediante un argumento matemático y cálculo exacto. Los polinomios y la tabla inicial de H1 proceden de la \href{https://github.com/lefttosolve2/open-math-agents/pull/340357}{reducción de @sashaMSU}.
 
 \end{document}

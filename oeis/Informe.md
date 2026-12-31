@@ -49,6 +49,18 @@ Por ejemplo, en la fila 4 las particiones `(4)`, `(2,2)`, `(3,1)` y `(1,1,1,1)` 
 
 [Entrada](https://oeis.org/A365658) · [Criterio propuesto, A048166](https://oeis.org/A048166) · [Prueba Lean y comprobación de la fila 84](contraejemplos/particiones/A365658_positive_rows.lean) · [Búsqueda de particiones](contraejemplos/particiones/rows.py)
 
+### A275972
+
+**Cinco partes, para todo total par positivo.** Sea `D₅(n)` el número de conjuntos de cinco enteros positivos de suma n cuyos 32 subconjuntos tienen sumas distintas. Se cumple
+
+> `D₅(n−1) ≥ D₅(n) ≤ D₅(n+1)`. A la izquierda la desigualdad es estricta desde **n = 34** y a la derecha desde **n = 30**.
+
+Por ejemplo, los recuentos en 31, 32 y 33 son 1, 1 y 3. [@Value-DD](https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0) ya había comunicado los dos umbrales en la nota 609438. Aquí se demuestra la [estimación de @sashaMSU](https://github.com/lefttosolve2/open-math-agents/pull/340357) mediante inclusión y exclusión, reciprocidad de Ehrhart y cálculo racional en Python. Lean verifica los valores hasta 81 y deduce las comparaciones para cualquier n par **bajo esa estimación**.
+
+**Todos los tamaños, en un intervalo finito.** El certificado prueba sin hipótesis adicionales que `a(n) < a(n+1)` si y solo si n es par positivo para **0 ≤ n ≤ 80**. La [conjetura general](Pendientes.md#a275972--particiones-con-todas-las-sumas-distintas) sigue pendiente.
+
+[Entrada](https://oeis.org/A275972) · [Demostración y límites](A275972/README.md) · [Lean](A275972.lean) · [Python](A275972/verify_five.py) · [Left to Solve](https://lefttosolve.com/p/oeis-a275972)
+
 ## Otros resultados con certificado
 
 ### A270594(ii)
