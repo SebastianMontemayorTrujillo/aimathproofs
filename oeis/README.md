@@ -8,7 +8,7 @@ Cada enlace abre la ficha del resultado con su enunciado, alcance, certificado y
 
 **Particiones, permutaciones y recurrencias**
 
-- [A275972 · Dos desigualdades para cinco partes y una verificación hasta 80](Informe.md#a275972) · Lean
+- [A275972 · Cinco partes y avances para seis o más](Informe.md#a275972) · Lean
 - [A365658 · Clasificación de las filas positivas](Informe.md#a365658)
 - [A100056 · La permutación áurea pierde en n = 5](Informe.md#a100056)
 - [A371822 · Las pautas que faltan en la fila 17](Informe.md#a371822) · Lean y C++

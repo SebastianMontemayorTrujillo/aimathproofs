@@ -19,7 +19,7 @@
 {\LARGE\bfseries Demostraciones y verificaciones\\[2pt] para sucesiones de la OEIS\par}
 {\small Diciembre de 2026\par}
 
-Esta colección acompaña veintiún archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
+Esta colección acompaña veintidós archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
 
 \sect{A277223. Máximos de la suma de cifras}
 Sea \(s\) la suma de cifras decimales. Se busca el mayor \(k\ge0\) tal que \(s(nk)=k\), para un entero positivo \(n\). Al sumar enteros, cada acarreo reduce en nueve la suma de cifras. Por consiguiente, \(s(x+y)\le s(x)+s(y)\). Si \(s(np)=p\), la función \(f(k)=s(nk)-k\) es no creciente en cada clase residual de paso \(p\). Además, \(s(nk)=k\) exige \(9\mid(n-1)k\).
@@ -195,7 +195,7 @@ Sea \(D_k(n)\) el número de conjuntos de \(k\) enteros positivos de suma \(n\) 
 \[
  D_5(n)\le D_5(n-1), \qquad D_5(n)\le D_5(n+1).
 \]
-La primera desigualdad es estricta exactamente para \(n\ge34\) y la segunda para \(n\ge30\). Para \(n<31\) no caben 32 sumas en \([0,n]\). Los primeros valores son \(D_5(31)=D_5(32)=1\) y \(D_5(33)=3\). Queda fuera de este argumento la contribución conjunta de seis o más partes.
+La primera desigualdad es estricta exactamente para \(n\ge34\) y la segunda para \(n\ge30\). Para \(n<31\) no caben 32 sumas en \([0,n]\). Los primeros valores son \(D_5(31)=D_5(32)=1\) y \(D_5(33)=3\).
 
 \textbf{Estimación formal.} Para \(n\ge81\), sea \(x=n-81\). El teorema \thm{five_estimate} de Lean prueba
 \[
@@ -206,7 +206,7 @@ La primera desigualdad es estricta exactamente para \(n\ge34\) y la segunda para
 \end{aligned}
 \]
 
-La prueba adapta el \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{certificado de @mjkang-estrella} para el \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1}{paso H1}. Partimos de las cinco diferencias positivas entre las partes ordenadas, contando la primera desde cero. Comparamos dos diferencias y restamos la menor de la mayor. La igualdad da una rama aparte. Repetimos el proceso hasta conocer el signo de cada diferencia entre sumas de subconjuntos. Descartamos las ramas con una colisión. Al compartir los subárboles idénticos, bastan 481 registros.
+La prueba adapta el \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{certificado de @mjkang-estrella} para el \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1}{paso H1}. Partimos de las cinco diferencias positivas entre las partes ordenadas, contando la primera desde cero. Comparamos dos diferencias y restamos la menor de la mayor. La igualdad da una rama aparte. Repetimos el proceso hasta conocer el signo de cada diferencia entre sumas de subconjuntos. Descartamos las ramas con una colisión. La \href{https://github.com/lefttosolve2/open-math-agents/pull/423199}{versión abreviada integrada en Left to Solve} usa 481 registros al compartir subárboles idénticos.
 
 En cada rama admisible, la suma de las partes es una combinación lineal de parámetros enteros positivos. Los pesos activos son distintos y pertenecen a \(\{1,\ldots,34\}\). Cada peso \(h\) aporta un factor \(z^h/(1-z^h)\) a la función generadora. Por eso el producto de los operadores \(\Delta_h f(n)=f(n+h)-f(n)\), para \(1\le h\le34\), anula el recuento para \(n\ge1\). Para \(5760D_5(n)\) se propone una fórmula que suma a \(P_{n\bmod2}(x)\) un polinomio en \(x\) de grado a lo sumo dos con coeficientes periódicos. La fórmula satisface la misma recurrencia. Lean comprueba que ambas sucesiones coinciden en los primeros \(1+\cdots+34=595\) índices positivos, lo que determina los demás. Para acotar el error sumamos primero los términos cuyos períodos dividen a 120. Así conservamos las cancelaciones en cada clase de residuos.
 
@@ -222,5 +222,41 @@ Ambas cotas son positivas. La tabla hasta 81 cubre los pares restantes. El teore
 \textbf{Verificación independiente.} Las igualdades entre sumas definen 90 hiperplanos. El programa \thm{verify_five.py} agrupa sus intersecciones admisibles en 297 órbitas por permutación y aplica inclusión y exclusión. El \href{https://kam.mff.cuni.cz/~klazar/ehrhart.pdf\#page=1}{teorema de Ehrhart y la reciprocidad de Ehrhart--Macdonald} justifican la interpolación exacta por clases de residuos. Se obtiene la cota \(280x^2+29000x+1600000\). La prueba en Lean prescinde de este cálculo en Python.
 
 \textbf{Antecedentes.} \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD} comunicó ambos umbrales el 30 de noviembre de 2026. Los polinomios y la tabla inicial de H1 proceden de la \href{https://github.com/lefttosolve2/open-math-agents/pull/340357}{reducción de @sashaMSU}.
+
+\clearpage
+\section*{Particiones con sumas de subconjuntos distintas}
+\sect{A275972. Seis o más partes}
+
+Sea \(D_j(n)\) el número de conjuntos de \(j\) enteros positivos de suma \(n\) cuyos subconjuntos tienen sumas distintas. El \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H2}{paso H2 de Left to Solve} pide comparar el total de seis o más partes en cada entero par positivo con el del impar anterior. Es decir, para \(T(n)=\sum_{j\ge6} D_j(n)\), se busca demostrar
+\[
+ T(n+1)\le T(n)\qquad\text{para todo }n\text{ impar positivo}.
+\]
+
+\textbf{Resultado para los totales pequeños.} El teorema \thm{A275972.tail_through_125} demuestra en Lean que para todo \(n\) impar entre 1 y 125,
+\[
+ T(n+1)\le T(n),\qquad T(n+1)<T(n)\iff n\ge65.
+\]
+Las \(2^j\) sumas distintas deben caber en \([0,n]\). Por ello seis partes exigen \(n\ge63\) y siete exigen \(n\ge127\). Hasta 126 se tiene \(T(n)=D_6(n)\). Lean verifica los recuentos de 63 a 126 añadiendo las partes en orden creciente y descartando cada extensión que repita una suma. Por ejemplo,
+\[
+ T(63)=T(64)=1,\qquad T(65)=3>2=T(66),\qquad T(125)=15974>11880=T(126).
+\]
+
+\textbf{Resultado uniforme cerca del mínimo.} Para cualquier \(j\ge7\), el teorema \thm{SixParts.six_near} prueba
+\[
+ D_j(N)\le D_j(N-1)\qquad\text{si }N\text{ es par y }0<N\le 2^j+10.
+\]
+Para \(j=7\) el intervalo llega hasta 138 y para \(j=8\) hasta 266. El argumento amplía la \href{https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/proofs/oeis-a275972.R2.H3.R1.H2.lean}{prueba de @a458312} cerca del mínimo. Cuando la parte mayor supera la suma de las demás, reducirla en una unidad da un conjunto admisible de suma impar. En el intervalo estudiado puede haber a lo sumo una excepción a esa condición, y solo en \(N=2^j+8\). La prueba reserva para ella un conjunto de suma impar que queda fuera de esa correspondencia.
+
+Por ejemplo, para \(j=7\) y \(N=136\) sirve \(\{2,3,4,8,16,35,67\}\), de suma 135. Sus 128 sumas de subconjuntos son distintas. Si se aumenta 67 a 68, la parte mayor iguala la suma de las seis restantes. Así se comprueba que este conjunto no procede de reducir una parte dominante.
+
+\textbf{Cómo se reduce el problema pendiente.} Escribamos \(N=2m\). Al retirar la parte mayor queda un conjunto \(C\) de \(j-1\) partes, de suma \(s\). Consideremos solo los conjuntos admisibles \(C\) con \(N-s>\max C\). Para obtener las sumas \(N\) y \(N-1\) se añadirían, respectivamente, \(N-s\) y \(N-s-1\). Si \(s<m\), ambas extensiones son admisibles y sus aportaciones se cancelan. Cuando \(s=m+d\) con \(d\ge0\), consideramos
+\[
+ S(C)=\left\{\sum_{a\in A}a+\sum_{b\in B}b : A,B\subseteq C\right\}.
+\]
+Los subconjuntos \(A\) y \(B\) pueden solaparse. La extensión par es admisible si \(2d\notin S(C)\) y la impar si \(2d+1\notin S(C)\). En efecto, una colisión equivale a que la parte añadida sea la diferencia de dos sumas de subconjuntos. Al tomar un complemento en \(C\) se obtiene el criterio anterior.
+
+Basta probar que el número de conjuntos que admiten solo la extensión par no supera al de los que admiten solo la impar. El teorema \thm{SixParts.tail_of_boundary} reduce el paso H2 a dos comparaciones pendientes, una para \(j=6\) y otra para \(j\ge7\) con \(N>2^j+10\). Los resultados de esta página son parciales y no resuelven la conjetura de \oeis{A275972}.
+
+\textbf{Antecedentes.} El criterio de las dos sumas y la cancelación proceden de \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@sunidhiashtekar, nota 1669574}. La \href{https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/reductions/oeis-a275972.R2.lean}{reducción de @a458312} formaliza los lemas de extensión y recuento por la parte mayor.
 
 \end{document}

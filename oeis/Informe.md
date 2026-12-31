@@ -57,9 +57,11 @@ Por ejemplo, en la fila 4 las particiones `(4)`, `(2,2)`, `(3,1)` y `(1,1,1,1)` 
 
 Los recuentos en 31, 32 y 33 son 1, 1 y 3. [@Value-DD](https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0) comunicó los dos umbrales en la nota 609438. [@sashaMSU](https://github.com/lefttosolve2/open-math-agents/pull/340357) formuló la estimación de H1 y [@mjkang-estrella](https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean) la demostró en Lean. La adaptación local agrupa los períodos que dividen a 120 y mejora la cota del error a `280x² + 29000x + 1300000`, donde `x = n−81 ≥ 0`. Con esta cota, Lean prueba ambas comparaciones sin hipótesis adicionales. El argumento por reciprocidad de Ehrhart y cálculo racional en Python es independiente.
 
+**Seis o más partes.** Si `T(n)` cuenta las particiones de seis o más partes, [Lean](A275972.lean) prueba `T(n+1) ≤ T(n)` para todo impar hasta 125. En ese intervalo la desigualdad es estricta desde 65. Para cada tamaño fijo `j ≥ 7`, el [segundo certificado](A275972/SixPlus.lean) prueba `Dⱼ(N) ≤ Dⱼ(N−1)` para todo par positivo `N ≤ 2^j + 10`. La [demostración](A275972/SixPlus.md) explica cómo controlar la única excepción posible a la regla de la parte mayor y qué dos comparaciones siguen pendientes.
+
 **Todos los tamaños, en un intervalo finito.** El certificado prueba sin hipótesis adicionales que `a(n) < a(n+1)` si y solo si n es par positivo para **0 ≤ n ≤ 80**. La [conjetura general](Pendientes.md#a275972--particiones-con-todas-las-sumas-distintas) sigue pendiente.
 
-[Entrada](https://oeis.org/A275972) · [Demostración y límites](A275972/README.md) · [Lean](A275972.lean) · [Python](A275972/verify_five.py) · [Left to Solve](https://lefttosolve.com/p/oeis-a275972)
+[Entrada](https://oeis.org/A275972) · [Cinco partes](A275972/README.md) · [Seis o más](A275972/SixPlus.md) · [Lean](A275972.lean) · [Python](A275972/verify_five.py) · [Left to Solve](https://lefttosolve.com/p/oeis-a275972)
 
 ## Otros resultados con certificado
 

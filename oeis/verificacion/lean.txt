@@ -26,6 +26,8 @@ oeis/A155005.lean
 'OEIS.A155005.smaller_seed_witnesses' does not depend on any axioms
 
 oeis/A275972.lean
+'A275972.tail_from_63' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.tail_through_125' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.enc_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.good_insert' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.Good.width' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -38,6 +40,12 @@ oeis/A275972.lean
 'A275972.five_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.five_estimate_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.five_neighbors_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+oeis/A275972/SixPlus.lean
+'SixParts.boundary_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixParts.near_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixParts.six_near' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SixParts.tail_of_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 oeis/A277223.lean
 'A277223.sevenWitness_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]

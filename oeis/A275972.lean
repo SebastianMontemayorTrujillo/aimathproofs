@@ -20,6 +20,7 @@ import Mathlib.Tactic.Ring
 `count_eq_search` proves the bit-mask enumeration correct for every size and total.
 `five_through_81` and `a_through_81` verify both tables directly in the kernel.
 `through_80` proves the original comparison for 0 ≤ n ≤ 80.
+`tail_through_125` compares six or more parts at odd n ≤ 125 and n+1.
 
 For every even n, `five_neighbors_unconditional` proves the two comparisons.
 `five_estimate` strengthens the quartic estimate from @sashaMSU's reduction.
@@ -293,6 +294,66 @@ theorem count_eq_search (k n : ℕ) : D k n = search k n 1 1 := by
   ext t
   simp only [parts, ways, mem_filter, empty_union]
   exact ⟨fun h => ⟨h.1.1, h.2, h.1.2⟩, fun h => ⟨⟨h.1, h.2.2⟩, h.2.1⟩⟩
+
+/-- Contribution of six or more parts to A275972. -/
+def tail (n : ℕ) := ((parts n).filter (fun s => 5 < s.card)).card
+
+/-- Seven parts require at least 128 distinct sums. -/
+theorem tail_eq_six (n : ℕ) (hn : n ≤ 126) : tail n = D 6 n := by
+  unfold tail D
+  apply congrArg Finset.card
+  ext s
+  simp only [mem_filter]
+  apply and_congr_right
+  intro h
+  obtain ⟨he, hg⟩ := (mem_filter.mp h).2
+  have bound := hg.width
+  rw [he] at bound
+  have : s.card < 7 := by
+    by_contra! h7
+    have := Nat.pow_le_pow_right (by decide : 0 < 2) h7
+    omega
+  omega
+
+/-- Six-part counts at totals 63,...,126, starting at the least possible total. -/
+def sixInitial : List ℕ :=
+  [1, 1, 3, 2, 7, 5, 11, 7, 21, 16, 30, 20, 51, 34, 67, 45, 101, 75, 138, 96,
+   201, 145, 261, 178, 361, 272, 469, 317, 614, 435, 782, 552, 1026, 746,
+   1261, 893, 1619, 1156, 1955, 1384, 2454, 1788, 3001, 2151, 3648, 2648,
+   4348, 3103, 5259, 3930, 6232, 4486, 7395, 5515, 8694, 6368, 10389, 7689,
+   11942, 8829, 14055, 10525, 15974, 11880]
+
+set_option maxHeartbeats 0 in
+set_option maxRecDepth 8192 in
+theorem tail_from_63 (n : ℕ) (hl : 63 ≤ n) (hu : n ≤ 126) :
+    tail n = sixInitial.getD (n-63) 0 := by
+  rw [tail_eq_six n hu, count_eq_search]
+  interval_cases n <;> decide +kernel
+
+theorem tail_through_125 (n : ℕ) (ho : Odd n) (hn : n ≤ 125) :
+    tail (n+1) ≤ tail n ∧ (tail (n+1) < tail n ↔ 65 ≤ n) := by
+  by_cases h : 63 ≤ n
+  · rw [tail_from_63 _ (by omega) (by omega), tail_from_63 _ h (by omega)]
+    obtain ⟨i,rfl⟩ := ho
+    have lo : 31 ≤ i := by omega
+    have hi : i ≤ 62 := by omega
+    interval_cases i <;> decide +kernel
+  · have hz (m : ℕ) (hm : m < 63) : tail m = 0 := by
+      rw [tail_eq_six _ (by omega)]
+      apply card_eq_zero.mpr
+      apply eq_empty_iff_forall_notMem.mpr
+      intro s hs
+      obtain ⟨hs,hc⟩ := mem_filter.mp hs
+      obtain ⟨he,hg⟩ := (mem_filter.mp hs).2
+      have bound := hg.width
+      rw [hc, he] at bound
+      omega
+    rw [Nat.odd_iff] at ho
+    rw [hz _ (by omega), hz _ (by omega)]
+    omega
+
+#print axioms tail_from_63
+#print axioms tail_through_125
 
 /-- The initial segment in Left to Solve R1.H3.R1.H1 plus the next odd total. -/
 def initial : List ℕ := [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
