@@ -44,7 +44,7 @@ En el único total excepcional, `SixParts.odd_witness` construye un elemento de 
 
 En el [tablón público](https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0), @Value-DD comunicó argumentos con cálculos para seis y siete partes por separado (notas 733239 y 772659). @sunidhiashtekar describió la cancelación y el criterio de las dos sumas (nota 1669574). Los lemas iniciales de este archivo adaptan la [reducción R2](https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/reductions/oeis-a275972.R2.lean) y la cota de @a458312 bajo [Apache 2.0](LICENSE) con el [aviso original](NOTICE).
 
-La [reducción enviada a Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/423320) separa la clasificación de las excepciones (H1) de las dos comparaciones (H2 y H3). Aquí `SixParts.near_classification` demuestra H1 y `SixParts.tail_of_boundary` ya incorpora esa prueba.
+La [reducción incorporada en Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/423320) separa la clasificación de las excepciones (H1) de las dos comparaciones (H2 y H3). La [prueba de H1 para Lean 4.33.1](https://github.com/lefttosolve2/open-math-agents/pull/423352) corresponde al teorema local `SixParts.near_classification`. El teorema `SixParts.tail_of_boundary` ya incorpora esa prueba.
 
 ## Reproducir
 
