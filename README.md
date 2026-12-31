@@ -6,12 +6,12 @@ Demostraciones y contraejemplos para sucesiones de la [OEIS](https://oeis.org/).
 
 ## Por dónde empezar
 
-- **Una conjetura con resultados parciales.** [Lean](oeis/A275972.lean) prueba las dos desigualdades de [A275972 para cinco partes](oeis/A275972/README.md) en todo total par positivo. Para [seis o más partes](oeis/A275972/SixPlus.md) compara los pares hasta 126 con el impar anterior y cubre una familia infinita cerca del mínimo. La conjetura completa queda verificada hasta `n = 80`.
+- **Una conjetura con resultados parciales.** Para [A275972](oeis/Informe.md#a275972) están demostradas las dos comparaciones para [cinco partes](oeis/A275972/README.md) y [seis partes](oeis/A275972/Six/README.md) en todo total par positivo. El caso de seis partes confía en el compilador de Lean para un cálculo. La conjetura completa queda verificada hasta `n = 80`.
 - **Una clasificación.** [A365658](oeis/Informe.md#a365658) determina todas las filas positivas. Son la 1, la 2 y los múltiplos de 4. La ficha distingue este teorema del contraejemplo de Aviv Orly en la fila 60.
 - **Un contraejemplo.** [A081863](oeis/contraejemplos/binomiales/A081863.md) da el valor exacto en `n = 280`. El compuesto 561 pasa el criterio propuesto para detectar primos.
 - **Una prueba con cálculo externo.** [A381927](oeis/Informe.md#a381927) tiene dos términos consecutivos iguales. Lean certifica los testigos y dos programas en Python descartan todos los candidatos menores.
 
-El [informe](oeis/Informe.md) enlaza los 22 certificados y compara los enunciados con [Left to Solve](https://lefttosolve.com/). Por ejemplo, [A110073](oeis/Informe.md#a110073) explica cómo una búsqueda sin excepciones hasta mil millones convive con un contraejemplo mucho mayor.
+El [informe](oeis/Informe.md) enlaza los 23 certificados y compara los enunciados con [Left to Solve](https://lefttosolve.com/). Por ejemplo, [A110073](oeis/Informe.md#a110073) explica cómo una búsqueda sin excepciones hasta mil millones convive con un contraejemplo mucho mayor.
 
 ## Un contraejemplo en 216 casos
 
@@ -33,7 +33,7 @@ Los [certificados Lean](oeis/README.md#lean) se comprueban por separado. El [inf
 
 ## English
 
-[A275972](oeis/A275972/README.md) proves both five-part comparisons for every positive even total in [Lean](oeis/A275972.lean). It adapts [@mjkang-estrella’s proof](https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean) with a tighter error bound. For [six or more parts](oeis/A275972/SixPlus.md), Lean compares even totals through 126 with the preceding odd total. For every fixed size $j\ge7$ the comparison holds through $2^j+10$. Lean also verifies the unrestricted conjecture through 80.
+[A275972](oeis/Informe.md#a275972) has Lean proofs of both comparisons for exactly [five](oeis/A275972/README.md) and [six](oeis/A275972/Six/README.md) parts at every positive even total. The six-part proof uses `native_decide` for one computation and therefore trusts the Lean compiler. The [larger sizes](oeis/A275972/SixPlus.md) remain partially resolved. Lean verifies the full sequence conjecture through 80.
 
 Browse [results by topic](oeis/README.md), the [machine-readable catalog](oeis/catalogo.csv) or [research questions](oeis/Pendientes.md). This collection pairs OEIS proofs and counterexamples with Lean certificates and independent computations. It was prepared with AI assistance.
 

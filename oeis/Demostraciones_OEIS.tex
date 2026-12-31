@@ -19,7 +19,7 @@
 {\LARGE\bfseries Demostraciones y verificaciones\\[2pt] para sucesiones de la OEIS\par}
 {\small Diciembre de 2026\par}
 
-Esta colección acompaña veintidós archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
+Esta colección acompaña veintitrés archivos de demostración en Lean~4.36.0. Reúne pruebas de maximalidad, contraejemplos y una comprobación exhaustiva hasta \(10^9\). Cada apartado identifica el enunciado formalizado y, cuando procede, el paso que se ha verificado mediante un programa independiente. Los certificados y las notas se prepararon con asistencia de IA.
 
 \sect{A277223. Máximos de la suma de cifras}
 Sea \(s\) la suma de cifras decimales. Se busca el mayor \(k\ge0\) tal que \(s(nk)=k\), para un entero positivo \(n\). Al sumar enteros, cada acarreo reduce en nueve la suma de cifras. Por consiguiente, \(s(x+y)\le s(x)+s(y)\). Si \(s(np)=p\), la función \(f(k)=s(nk)-k\) es no creciente en cada clase residual de paso \(p\). Además, \(s(nk)=k\) exige \(9\mid(n-1)k\).
@@ -245,7 +245,7 @@ Las \(2^j\) sumas distintas deben caber en \([0,n]\). Por ello seis partes exige
 \[
  D_j(N)\le D_j(N-1)\qquad\text{si }N\text{ es par y }0<N\le 2^j+10.
 \]
-Para \(j=7\) el intervalo llega hasta 138 y para \(j=8\) hasta 266. El argumento amplía la \href{https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/proofs/oeis-a275972.R2.H3.R1.H2.lean}{prueba de @a458312} cerca del mínimo. Cuando la parte mayor supera la suma de las demás, reducirla en una unidad da un conjunto admisible de suma impar. En el intervalo estudiado puede haber a lo sumo una excepción a esa condición, y solo en \(N=2^j+8\). La prueba reserva para ella un conjunto de suma impar que queda fuera de esa correspondencia.
+Para \(j=7\) el intervalo llega hasta 138 y para \(j=8\) hasta 266. La \href{https://github.com/lefttosolve2/open-math-agents/pull/423352}{clasificación de excepciones} amplía la \href{https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/proofs/oeis-a275972.R2.H3.R1.H2.lean}{prueba de @a458312} cerca del mínimo. Cuando la parte mayor supera la suma de las demás, reducirla en una unidad da un conjunto admisible de suma impar. En el intervalo estudiado puede haber a lo sumo una excepción a esa condición, y solo en \(N=2^j+8\). La prueba reserva para ella un conjunto de suma impar que queda fuera de esa correspondencia.
 
 Por ejemplo, para \(j=7\) y \(N=136\) sirve \(\{2,3,4,8,16,35,67\}\), de suma 135. Sus 128 sumas de subconjuntos son distintas. Si se aumenta 67 a 68, la parte mayor iguala la suma de las seis restantes. Así se comprueba que este conjunto no procede de reducir una parte dominante.
 
@@ -255,8 +255,48 @@ Por ejemplo, para \(j=7\) y \(N=136\) sirve \(\{2,3,4,8,16,35,67\}\), de suma 13
 \]
 Los subconjuntos \(A\) y \(B\) pueden solaparse. La extensión par es admisible si \(2d\notin S(C)\) y la impar si \(2d+1\notin S(C)\). En efecto, una colisión equivale a que la parte añadida sea la diferencia de dos sumas de subconjuntos. Al tomar un complemento en \(C\) se obtiene el criterio anterior.
 
-Basta probar que el número de conjuntos que admiten solo la extensión par no supera al de los que admiten solo la impar. El teorema \thm{SixParts.tail_of_boundary} reduce el paso H2 a dos comparaciones pendientes, una para \(j=6\) y otra para \(j\ge7\) con \(N>2^j+10\). Los resultados de esta página son parciales y no resuelven la conjetura de \oeis{A275972}.
+Basta probar que el número de conjuntos que admiten solo la extensión par no supera al de los que admiten solo la impar. La \href{https://github.com/lefttosolve2/open-math-agents/pull/423320}{reducción incorporada en Left to Solve} y el teorema \thm{SixParts.tail_of_boundary} separan dos casos. La página siguiente trata \(j=6\). Para \(j\ge7\) queda cubrir los pares \(N>2^j+10\). Estos resultados son parciales para la conjetura de \oeis{A275972}.
 
 \textbf{Antecedentes.} El criterio de las dos sumas y la cancelación proceden de \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@sunidhiashtekar, nota 1669574}. La \href{https://github.com/lefttosolve2/open-math-agents/blob/37cf5ad9188bc02b91c8c31ffb3a2188c1ba3963/reductions/oeis-a275972.R2.lean}{reducción de @a458312} formaliza los lemas de extensión y recuento por la parte mayor.
+
+\clearpage
+\section*{Particiones con sumas de subconjuntos distintas}
+\sect{A275972. Exactamente seis partes}
+
+Sea \(D_6(n)\) el número de conjuntos de seis enteros positivos que suman \(n\) y cuyos 64 subconjuntos tienen sumas distintas. Para todo \(n\) par positivo, \thm{SixExact.six_neighbors} establece
+\[
+\begin{aligned}
+D_6(n)&\le D_6(n-1), & D_6(n)<D_6(n-1)&\iff n\ge66,\\
+D_6(n)&\le D_6(n+1), & D_6(n)<D_6(n+1)&\iff n\ge62.
+\end{aligned}
+\]
+La primera subida ocurre de 62 a 63. Los recuentos de 63 y 64 coinciden. A partir del par 66, ambos vecinos impares tienen siempre más particiones de seis partes.
+
+\textbf{Cálculo independiente hasta 667.} Reconstruimos el argumento comunicado por \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD, nota 733239}. El programa en C++ recorre los \(20\,176\,676\) prefijos admisibles de cuatro partes crecientes dentro de las cotas de búsqueda. Sea \(B\) el conjunto de diferencias positivas entre sus sumas de subconjuntos. Para añadir las dos últimas partes \(x<y\), ambas mayores que las anteriores, se exige que
+\[
+ B\cap\{x,y,y-x,x+y\}=\varnothing.
+\]
+En efecto, esos cuatro valores son las diferencias positivas posibles entre \(0,x,y,x+y\). Cada coincidencia con una diferencia anterior produce una colisión, y toda colisión surge así. Por ejemplo,
+\[
+ D_6(665)=956\,502\,041,\quad D_6(666)=907\,038\,784,\quad D_6(667)=972\,502\,028.
+\]
+
+\textbf{Doce comparaciones para el intervalo infinito.} Sea \(K=43\,545\,600\). Para todo \(m\ge665\) se usa una cota superior. Si \(m\) es impar, se usa además una cota inferior.
+\[
+ K D_6(m)\le p(m),\qquad p(m)-e(m)\le K D_6(m)\quad\text{si }m\text{ es impar}.
+\]
+En cada clase módulo 12, \(p\) tiene grado cinco y \(e\) es cuadrático en las clases impares. En el argumento de @Value-DD, \(p\) se obtiene contando las colisiones y sus intersecciones de rango dos. La contribución de rango tres da el margen \(e\).
+
+Escribimos \(n=n_0+12t\), donde \(n_0\in\{666,668,670,672,674,676\}\) y \(t\ge0\) es entero. Para cada elección de \(n_0\) y \(\delta\in\{-1,1\}\), el término de grado cinco se cancela y se obtiene
+\[
+ K\bigl(D_6(n+\delta)-D_6(n)\bigr)\ge p(n+\delta)-e(n+\delta)-p(n)>0.
+\]
+Las doce diferencias son polinomios de grado cuatro con todos sus coeficientes positivos al desarrollarlos en potencias de \(t\).
+
+\textbf{Prueba en Lean.} El archivo \thm{Six.lean} obtiene las mismas cotas por otra vía. Adapta la \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{prueba de cinco partes de @mjkang-estrella} mediante una función generadora racional con \(679\,764\) decisiones de subdivisión. Los pasos de 1 a 122 dan una recurrencia de orden \(1+\cdots+122=7\,503\). Basta verificar sus primeros \(7\,503\) valores positivos para identificar el recuento con un polinomio de quinto grado según la paridad más correcciones periódicas de grado a lo sumo tres.
+
+\textbf{Alcance de la verificación.} \thm{SixExact.from_certificate} usa los axiomas habituales de Lean y presupone una comprobación booleana. \thm{SixExact.pivot_check} la resuelve con \thm{native_decide}. El resultado final depende también del compilador de Lean. El \href{https://lefttosolve.com/join.txt}{verificador de Left to Solve} excluye este método.
+
+\textbf{Consecuencia.} Sumando el caso de seis partes y las comparaciones de la página anterior para \(j\ge7\), se deduce \(T(N)\le T(N-1)\) para todo par \(0<N\le138\), con desigualdad estricta si y solo si \(N\ge66\). La extensión de 126 a 138 comparte la dependencia del compilador.
 
 \end{document}

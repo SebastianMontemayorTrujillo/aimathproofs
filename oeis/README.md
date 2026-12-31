@@ -8,7 +8,7 @@ Cada enlace abre la ficha del resultado con su enunciado, alcance, certificado y
 
 **Particiones, permutaciones y recurrencias**
 
-- [A275972 · Cinco partes y avances para seis o más](Informe.md#a275972) · Lean
+- [A275972 · Cinco y seis partes, y avances para tamaños mayores](Informe.md#a275972) · Lean
 - [A365658 · Clasificación de las filas positivas](Informe.md#a365658)
 - [A100056 · La permutación áurea pierde en n = 5](Informe.md#a100056)
 - [A371822 · Las pautas que faltan en la fila 17](Informe.md#a371822) · Lean y C++
@@ -58,6 +58,8 @@ lake exe cache get
 
 El archivo `lean-toolchain` fija Lean 4.36.0 y `lake-manifest.json` fija mathlib y sus dependencias. El script usa un hilo por ejecución y trata las advertencias de Lean como errores. Cada archivo informa las dependencias axiomáticas de sus teoremas principales mediante `#print axioms`. [Salida registrada](verificacion/lean.txt)
 
+En [A275972 para seis partes](A275972/Six/README.md), el teorema `from_certificate` usa los axiomas habituales bajo una hipótesis de cálculo. `pivot_check` descarga esa hipótesis con `native_decide`, que añade confianza en el compilador. El certificado completo puede tardar varios minutos.
+
 La verificación falla si no encuentra certificados, si falla la búsqueda de archivos o si Lean rechaza un certificado. Para probar el comportamiento del script sin instalar Lean, ejecuta `python3 -m unittest discover -s tests -p 'test_verificar_lean.py'` desde la raíz. Estas pruebas usan comandos simulados de Lake y Lean.
 
 ## Verificaciones independientes
@@ -65,6 +67,8 @@ La verificación falla si no encuentra certificados, si falla la búsqueda de ar
 Desde la raíz, ejecuta `python3 tests/test_oeis.py -v` con Python 3.10 o posterior para comparar la salida de los ocho programas de Python con el registro. Estas pruebas incluyen las dos búsquedas independientes de A381927.
 
 Para [A275972](A275972/README.md), el [programa de Python](A275972/verify_five.py) comprueba una cota independiente con aritmética racional y contrasta los recuentos de 0 a 81 con una enumeración directa. El certificado de Lean comprueba una cota más ajustada sin usar Python.
+
+Los [cálculos para seis partes](A275972/Six/README.md#reproducir) tienen su propia verificación de los [668 recuentos](A275972/Six/counts.csv) y las [doce diferencias](A275972/Six/lower.csv).
 
 La salida registrada cubre las comprobaciones de Python y C++ ejecutadas al preparar la colección. [Salida de los programas](verificacion/calculos.txt)
 
