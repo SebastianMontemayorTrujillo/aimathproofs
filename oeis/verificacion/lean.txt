@@ -35,6 +35,9 @@ oeis/A275972.lean
 'A275972.parts_by_size' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.a_through_81' depends on axioms: [propext, Classical.choice, Quot.sound]
 'A275972.through_80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.five_estimate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.five_estimate_H1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A275972.five_neighbors_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
 
 oeis/A277223.lean
 'A277223.sevenWitness_maximal' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -13,7 +13,8 @@ A155005,Conteo 4t+7 desde t=2,teorema,Lean,Informe.md#a155005,A155005.lean,OEIS.
 A262945,Unicidad en 254702 y 283457,contraejemplo,Lean,Informe.md#a262945,contraejemplos/representaciones/A262945_unique_pairs.lean,A262945.uniqueness_list_false,oeis-a262945,Refutación en 254702
 A270594,Parte (i) sobre unicidad,contraejemplo,Lean,Informe.md#a270594i,contraejemplos/representaciones/A270594_unique_representations.lean,A270594.uniqueness_list_false,oeis-a270594,Refutación en 66738
 A270594,Parte (ii) sobre dos polinomios impresos,contraejemplo,Lean,Informe.md#a270594ii,contraejemplos/representaciones/A270594/A270594_PartII.lean,OEIS.A270594.two_failed_universalities,oeis-a270594,Solo parte (i)
-A275972,Comparaciones con ambos vecinos para cinco partes,teorema,Lean+Python,Informe.md#a275972,A275972.lean,A275972.five_neighbors,oeis-a275972.R1.H3.R1.H1,La cota para n ≥ 81 se justifica fuera de Lean
+A275972,Cota del error para cinco partes desde n = 81,teorema,Lean,Informe.md#a275972,A275972.lean,A275972.five_estimate,oeis-a275972.R1.H3.R1.H1,Cota más ajustada que H1 basada en la prueba de @mjkang-estrella
+A275972,Comparaciones con ambos vecinos para cinco partes,teorema,Lean,Informe.md#a275972,A275972.lean,A275972.five_neighbors_unconditional,oeis-a275972,Resultado parcial para cinco partes sin hipótesis externas
 A275972,Conjetura para todos los tamaños con 0 ≤ n ≤ 80,teorema_acotado,Lean,Informe.md#a275972,A275972.lean,A275972.through_80,oeis-a275972,La conjetura completa no tiene cota superior para n
 A277223,Máximos 7 y 11,contraejemplo,Lean,Informe.md#a277223,A277223.lean,A277223.israel_conjecture_false,oeis-a277223,Refutación de la misma conjetura
 A279821,Lista de once términos incompleta,contraejemplo,Lean,Informe.md#a279821,A279821.lean,A279821.not_elevenTermCompleteness,,

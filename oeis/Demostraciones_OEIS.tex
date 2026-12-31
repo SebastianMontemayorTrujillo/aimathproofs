@@ -197,34 +197,30 @@ Sea \(D_k(n)\) el número de conjuntos de \(k\) enteros positivos de suma \(n\) 
 \]
 La primera desigualdad es estricta exactamente para \(n\ge34\) y la segunda para \(n\ge30\). Para \(n<31\) no caben 32 sumas en \([0,n]\). Los primeros valores son \(D_5(31)=D_5(32)=1\) y \(D_5(33)=3\). Queda fuera de este argumento la contribución conjunta de seis o más partes.
 
-\textbf{Recuento por inclusión y exclusión.} En una quíntupla positiva \(u\), dos subconjuntos distintos tienen igual suma si y solo si \(h\cdot u=0\) para algún \(h\in\{-1,0,1\}^5\) con ambos signos. Identificar \(h\) y \(-h\) deja 90 hiperplanos. Evitarlos excluye también las repeticiones, así que cada conjunto válido admite \(5!=120\) ordenaciones.
-
-En cada intersección \(F\) que contiene algún punto estrictamente positivo, sea \(C_F(n)\) el número de puntos enteros positivos de suma \(n\). Damos peso 1 a \(\mathbb R^5\) y peso \(\mu(F)=-\sum_{G\supsetneq F}\mu(G)\) a las demás intersecciones. Cada punto con alguna colisión recibe peso total cero. Por tanto,
-\[
- 120D_5(n)=\sum_F\mu(F)C_F(n).
-\]
-
-\textbf{Cálculo exacto.} Cortamos \(F\cap\mathbb R_{\ge0}^5\) por el plano de suma 1. Para \(d=\dim F\), el corte tiene dimensión \(d-1\) y su interior relativo exige coordenadas positivas. Tomamos \(p\) como el mcm de 2 y de los denominadores de sus vértices. Por el \href{https://kam.mff.cuni.cz/~klazar/ehrhart.pdf\#page=1}{teorema de Ehrhart y la reciprocidad de Ehrhart--Macdonald}, \(C_F(n)\) es polinómico de grado a lo sumo \(d-1\) en cada clase módulo \(p\) para \(n\ge1\). Bastan los primeros \(d\) valores de cada clase.
-
-El programa \thm{verify_five.py} agrupa las intersecciones en 297 órbitas por permutación, interpola con fracciones exactas y agrupa los términos por período. Para cada paridad suma los mínimos y los máximos de cada coeficiente de los grupos. Si \(n\ge81\) y \(x=n-81\), obtiene
+\textbf{Estimación formal.} Para \(n\ge81\), sea \(x=n-81\). El teorema \thm{five_estimate} de Lean prueba
 \[
 \begin{aligned}
+ |5760D_5(n)-P_{n\bmod2}(x)|&\le 280x^2+29000x+1300000,\\
  P_0(x)&=2x^4+443x^3+36700x^2+1350000x+18600000,\\
- P_1(x)&=2x^4+478x^3+42400x^2+1660000x+24100000,\\
- |5760D_5(n)-P_{n\bmod2}(x)|&\le 280x^2+29000x+1600000.
+ P_1(x)&=2x^4+478x^3+42400x^2+1660000x+24100000.
 \end{aligned}
 \]
-Para \(n\ge82\) par, sea \(u=n-82\). Incluso con el margen más amplio \(400x^2+50000x+1800000\) del \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1}{paso H1}, al restar la cota superior en \(n\) de la inferior en cada vecino impar resulta
+
+La prueba adapta el \href{https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean}{certificado de @mjkang-estrella} para el \href{https://lefttosolve.com/p/oeis-a275972.R1.H3.R1.H1}{paso H1}. Partimos de las cinco diferencias positivas entre las partes ordenadas, contando la primera desde cero. Comparamos dos diferencias y restamos la menor de la mayor. La igualdad da una rama aparte. Repetimos el proceso hasta conocer el signo de cada diferencia entre sumas de subconjuntos. Descartamos las ramas con una colisión. Al compartir los subárboles idénticos, bastan 481 registros.
+
+En cada rama admisible, la suma de las partes es una combinación lineal de parámetros enteros positivos. Los pesos activos son distintos y pertenecen a \(\{1,\ldots,34\}\). Cada peso \(h\) aporta un factor \(z^h/(1-z^h)\) a la función generadora. Por eso el producto de los operadores \(\Delta_h f(n)=f(n+h)-f(n)\), para \(1\le h\le34\), anula el recuento para \(n\ge1\). Para \(5760D_5(n)\) se propone una fórmula que suma a \(P_{n\bmod2}(x)\) un polinomio en \(x\) de grado a lo sumo dos con coeficientes periódicos. La fórmula satisface la misma recurrencia. Lean comprueba que ambas sucesiones coinciden en los primeros \(1+\cdots+34=595\) índices positivos, lo que determina los demás. Para acotar el error sumamos primero los términos cuyos períodos dividen a 120. Así conservamos las cancelaciones en cada clase de residuos.
+
+\textbf{Comparación con los vecinos.} Para \(n\ge82\) par, sea \(u=n-82\). Incluso con el margen más amplio \(400x^2+50000x+1800000\) de H1, al restar la cota superior en \(n\) de la inferior en cada vecino impar resulta
 \[
 \begin{aligned}
 5760(D_5(n-1)-D_5(n))&\ge 27u^3+3559u^2+134463u+462455,\\
 5760(D_5(n+1)-D_5(n))&\ge 43x^3+6346x^2+295442x+3552480.
 \end{aligned}
 \]
-Ambas cotas son positivas. La tabla hasta 81 cubre los pares restantes.
+Ambas cotas son positivas. La tabla hasta 81 cubre los pares restantes. El teorema de Lean \thm{five_neighbors_unconditional} prueba ambas comparaciones sin hipótesis adicionales. Para la sucesión completa, \thm{through_80} prueba la conjetura en \(0\le n\le80\).
 
-\textbf{Alcance de Lean.} \thm{five_through_81} certifica la tabla de \(D_5\). Para la sucesión completa, \thm{through_80} prueba la conjetura sin hipótesis adicionales en \(0\le n\le80\). Para cinco partes, \thm{five_neighbors} deduce ambas comparaciones suponiendo la cota de H1 para todo \(n\ge81\). La geometría y el cálculo en Python justifican esa cota fuera de Lean.
+\textbf{Verificación independiente.} Las igualdades entre sumas definen 90 hiperplanos. El programa \thm{verify_five.py} agrupa sus intersecciones admisibles en 297 órbitas por permutación y aplica inclusión y exclusión. El \href{https://kam.mff.cuni.cz/~klazar/ehrhart.pdf\#page=1}{teorema de Ehrhart y la reciprocidad de Ehrhart--Macdonald} justifican la interpolación exacta por clases de residuos. Se obtiene la cota \(280x^2+29000x+1600000\). La prueba en Lean prescinde de este cálculo en Python.
 
-\textbf{Antecedentes.} \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD} comunicó ambas comparaciones para cinco partes el 30 de noviembre de 2026 mediante un argumento matemático y cálculo exacto. Los polinomios y la tabla inicial de H1 proceden de la \href{https://github.com/lefttosolve2/open-math-agents/pull/340357}{reducción de @sashaMSU}.
+\textbf{Antecedentes.} \href{https://lefttosolve.com/api/desk/board?problem=oeis-a275972&since=0}{@Value-DD} comunicó ambos umbrales el 30 de noviembre de 2026. Los polinomios y la tabla inicial de H1 proceden de la \href{https://github.com/lefttosolve2/open-math-agents/pull/340357}{reducción de @sashaMSU}.
 
 \end{document}

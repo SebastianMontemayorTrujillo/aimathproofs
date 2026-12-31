@@ -6,7 +6,7 @@ Demostraciones y contraejemplos para sucesiones de la [OEIS](https://oeis.org/).
 
 ## Por dónde empezar
 
-- **Una conjetura con resultados parciales.** [A275972](oeis/A275972/README.md) compara las particiones de cinco partes para todos los totales pares. [Lean](oeis/A275972.lean) verifica la conjetura sin restringir el número de partes hasta `n = 80`.
+- **Una conjetura con resultados parciales.** [Lean](oeis/A275972.lean) prueba las dos desigualdades de [A275972 para cinco partes](oeis/A275972/README.md) en todo total par positivo. Sin limitar el número de partes, verifica la conjetura hasta `n = 80`.
 - **Una clasificación.** [A365658](oeis/Informe.md#a365658) determina todas las filas positivas. Son la 1, la 2 y los múltiplos de 4. La ficha distingue este teorema del contraejemplo de Aviv Orly en la fila 60.
 - **Un contraejemplo.** [A081863](oeis/contraejemplos/binomiales/A081863.md) da el valor exacto en `n = 280`. El compuesto 561 pasa el criterio propuesto para detectar primos.
 - **Una prueba con cálculo externo.** [A381927](oeis/Informe.md#a381927) tiene dos términos consecutivos iguales. Lean certifica los testigos y dos programas en Python descartan todos los candidatos menores.
@@ -33,7 +33,7 @@ Los [certificados Lean](oeis/README.md#lean) se comprueban por separado. El [inf
 
 ## English
 
-[A275972](oeis/A275972/README.md) covers the five-part case by exact arithmetic and Ehrhart reciprocity. [Lean](oeis/A275972.lean) verifies the unrestricted conjecture through 80 and proves the all-even five-part comparisons conditional on the external estimate.
+[A275972](oeis/A275972/README.md) proves both five-part comparisons for every positive even total in [Lean](oeis/A275972.lean). It adapts [@mjkang-estrella’s proof](https://github.com/lefttosolve2/open-math-agents/blob/bc6001abb27fedf2fcebe339a33b5b481c1254d2/proofs/oeis-a275972.R1.H3.R1.H1.lean) with a tighter error bound. Lean also verifies the unrestricted conjecture through 80.
 
 Browse [results by topic](oeis/README.md), the [machine-readable catalog](oeis/catalogo.csv) or [research questions](oeis/Pendientes.md). This collection pairs OEIS proofs and counterexamples with Lean certificates and independent computations. It was prepared with AI assistance.
 
