@@ -16,6 +16,8 @@ A la izquierda hay igualdad exactamente para $n\le32$ y a la derecha para $n\le2
 
 Esta versión adapta esa prueba a Lean 4.36.0. Comparte las ramas idénticas del cálculo y combina términos periódicos para reducir el margen de error. El código adaptado conserva la [licencia Apache 2.0](LICENSE) y los [avisos de atribución](NOTICE) del original.
 
+La [propuesta de prueba más corta a Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/423199) usa el [archivo para Lean 4.33.1](https://github.com/SebastianMontemayorTrujillo/open-math-agents/blob/9749e66d06c95b605085ab44b41e9013d31da5cf/proofs/oeis-a275972.R1.H3.R1.H1.lean). El verificador oficial ejecutado localmente aceptó el enunciado exacto de H1. La herramienta `prooflen.py` contó 45 079 caracteres frente a los 51 068 del original, una reducción del 11,7 %. El crédito por la primera prueba corresponde a @mjkang-estrella.
+
 ## Qué comprueba Lean
 
 - Para cualquier número de partes $k$ y cualquier total $n$, `count_eq_search` demuestra que la enumeración con máscaras de bits cuenta exactamente los conjuntos definidos por la OEIS. Cada bit activo representa una suma alcanzable. Al agregar una parte, las sumas anteriores y sus traslaciones deben ser disjuntas.
