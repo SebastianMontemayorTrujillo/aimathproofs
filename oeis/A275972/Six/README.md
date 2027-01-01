@@ -22,6 +22,8 @@ En [Six.lean](../Six.lean), `SixExact.six_neighbors` demuestra las dos desiguald
 | [H2](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L90-L94) | $D_6(126)<D_6(127)$ y ambas desigualdades estrictas para los pares de 128 a 664 | `SixExact.finite_comparisons` |
 | [H3](https://github.com/lefttosolve2/open-math-agents/blob/52c3fc43b3f2786d8c36a0a39fb2d2acaf10c812/reductions/oeis-a275972.R1.H3.R1.H2.R1.H2.R1.lean#L97-L118) | Cota superior desde 665 y cota inferior para los impares desde 665 | `SixExact.polynomial_bounds` |
 
+Los [dos certificados enviados a Left to Solve](https://github.com/lefttosolve2/open-math-agents/pull/424610) se comprobaron por separado con Lean 4.33.1. El archivo de este repositorio reúne ambos resultados con Lean 4.36.0.
+
 El cálculo se divide en 164 bloques. En cada uno, `eval%` propone un numerador y un denominador. El núcleo los comprueba con `decide +kernel` y verifica que cada bloque reutilizado corresponde al mismo sistema de ecuaciones. La [lista de axiomas](../../verificacion/lean.txt) permite comprobar que la prueba solo usa `propext`, `Classical.choice` y `Quot.sound`.
 
 ## Recuento hasta 667
